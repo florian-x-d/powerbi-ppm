@@ -1,0 +1,1796 @@
+table Fact
+	lineageTag: bcffaa05-69d0-48b5-be31-299606242cb7
+
+	column MudID
+		dataType: string
+		lineageTag: 5b620b0d-3b14-4594-baea-67bd1a7e8b12
+		summarizeBy: none
+		sourceColumn: MudID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 0603ea9c-e2bf-486d-aff7-a7b1a2921e2e
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Description
+		dataType: string
+		lineageTag: 655ca841-a6cb-49f3-bb6a-ab2506d7cf48
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualColumn1
+		dataType: double
+		lineageTag: 7fcfa9f4-9559-43f3-a9e3-da94f52be586
+		summarizeBy: sum
+		sourceColumn: ActualColumn1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MetricName
+		dataType: string
+		lineageTag: 5856a8c1-c769-47d4-918c-b63921d1d1e2
+		summarizeBy: none
+		sourceColumn: MetricName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TargetColumn1
+		dataType: double
+		lineageTag: 932ddd0c-a03e-4062-be3d-47a2aaeb0429
+		summarizeBy: sum
+		sourceColumn: TargetColumn1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualColumn2
+		dataType: double
+		formatString: 0
+		lineageTag: c306a88f-5e6a-4fce-859d-44c84364c847
+		summarizeBy: sum
+		sourceColumn: ActualColumn2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id
+		dataType: string
+		lineageTag: e7d54ee0-e4ef-4a2a-aa1d-1c7e572351bb
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categorie1
+		dataType: string
+		lineageTag: 37a4934e-6859-4812-b4a7-fd07bce9f25e
+		summarizeBy: none
+		sourceColumn: Categorie1
+
+		annotation SummarizationSetBy = Automatic
+
+	column TargetColumn2
+		dataType: double
+		lineageTag: 1f55f2e3-7301-4f4f-9a3d-d0310e9c7925
+		summarizeBy: sum
+		sourceColumn: TargetColumn2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OpenDays
+		dataType: double
+		formatString: 0
+		lineageTag: a76b9020-a3b0-40bf-a073-8e5ab9c17eaa
+		summarizeBy: sum
+		sourceColumn: OpenDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column Open/Close
+		dataType: string
+		lineageTag: 8092c20e-3d33-4917-9051-ae480efc297a
+		summarizeBy: none
+		sourceColumn: Open/Close
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OnTime / Overdue'
+		dataType: string
+		lineageTag: e5abbe80-f1dc-431e-8bea-1bf94735636f
+		summarizeBy: none
+		sourceColumn: OnTime / Overdue
+		sortByColumn: Order_OnTime_Overdue
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualColumn3
+		dataType: double
+		formatString: 0
+		lineageTag: 0eee73c4-dc95-4f8c-9d52-65691be02e80
+		summarizeBy: sum
+		sourceColumn: ActualColumn3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categorie2
+		dataType: string
+		lineageTag: fa009319-10a7-486c-939a-c758733c72db
+		summarizeBy: none
+		sourceColumn: Categorie2
+
+		annotation SummarizationSetBy = Automatic
+
+	column IRD
+		dataType: string
+		lineageTag: 448fce94-5aa1-4a07-9295-8bbd8748e9e5
+		summarizeBy: none
+		sourceColumn: IRD
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompletionDate
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 520af857-b1f0-4638-85b0-7f40c8c37601
+		summarizeBy: none
+		sourceColumn: CompletionDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column CreationDate
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 305843c5-5070-40ce-98f1-226a381d7c75
+		summarizeBy: none
+		sourceColumn: CreationDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column DueDate
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 648b8d54-6b2d-4e3c-8b99-f500648dcff8
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Localisation1
+		dataType: string
+		lineageTag: 10f49c61-2cff-473d-a7e9-1ca9c0d90cc9
+		summarizeBy: none
+		sourceColumn: Localisation1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Localisation2
+		dataType: string
+		lineageTag: 0b5f9a28-3e28-4483-bd53-7e44bdc29b9f
+		summarizeBy: none
+		sourceColumn: Localisation2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 3Z_Likelyhood
+		dataType: string
+		lineageTag: 4db64516-a5c5-4372-a740-0cea3312b95d
+		summarizeBy: none
+		sourceColumn: 3Z_Likelyhood
+
+		annotation SummarizationSetBy = Automatic
+
+	column 3Z_Severity
+		dataType: string
+		lineageTag: 744bf4df-62c5-4e16-8bde-e1c1205b5866
+		summarizeBy: none
+		sourceColumn: 3Z_Severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 3Z_RiskScore
+		dataType: string
+		lineageTag: 13882e53-53dd-428a-9324-9890d0635357
+		summarizeBy: none
+		sourceColumn: 3Z_RiskScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column 3Z_Tier
+		dataType: string
+		lineageTag: 771ad101-76a3-4357-99bc-7fac2915cb9a
+		summarizeBy: none
+		sourceColumn: 3Z_Tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column 3Z_PotentialTypeDescription
+		dataType: string
+		lineageTag: 6cdf4730-6302-423e-be45-4dab9afe8c14
+		summarizeBy: none
+		sourceColumn: 3Z_PotentialTypeDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column '3Z_Root Cause Description'
+		dataType: string
+		lineageTag: 0f45d0b3-a5c1-4656-8110-03e6811bcea3
+		summarizeBy: none
+		sourceColumn: 3Z_Root Cause Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column '3Z_Life saving'
+		dataType: string
+		lineageTag: 8304a398-7fc1-49b5-9552-6740391b0218
+		summarizeBy: none
+		sourceColumn: 3Z_Life saving
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOOS_Customer_Country
+		dataType: string
+		lineageTag: 40162afa-6a0a-4db7-9f01-b50e3e0e0491
+		summarizeBy: none
+		sourceColumn: DOOS_Customer_Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOOS_ABC_Classification
+		dataType: string
+		lineageTag: 7a7657aa-eba0-45b8-8a32-0ac03a824590
+		summarizeBy: none
+		sourceColumn: DOOS_ABC_Classification
+
+		annotation SummarizationSetBy = Automatic
+
+	column Material
+		dataType: string
+		lineageTag: 8d88302e-e184-4ece-a37e-11cc96ddf15f
+		summarizeBy: none
+		sourceColumn: Material
+
+		annotation SummarizationSetBy = Automatic
+
+	column 3Z_GMPPrinciple
+		dataType: string
+		lineageTag: ecc6cea5-50d9-47f0-9d31-e7397fa8153e
+		summarizeBy: none
+		sourceColumn: 3Z_GMPPrinciple
+
+		annotation SummarizationSetBy = Automatic
+
+	column 3Z_Opportunity
+		dataType: string
+		lineageTag: c4daf00f-7dfb-4e86-ae02-95074c745d06
+		summarizeBy: none
+		sourceColumn: 3Z_Opportunity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 3Z_Time_Saving
+		dataType: string
+		lineageTag: a4d33ac4-f9ae-4a59-9826-eb2f9feb4a68
+		summarizeBy: none
+		sourceColumn: 3Z_Time_Saving
+
+		annotation SummarizationSetBy = Automatic
+
+	column Localisation3
+		dataType: string
+		lineageTag: 40c75a0a-13e0-4b7b-8003-224313be8f84
+		summarizeBy: none
+		sourceColumn: Localisation3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gemba_Level
+		dataType: string
+		lineageTag: 962733c4-d51b-4d63-9c52-2000c2da84d9
+		summarizeBy: none
+		sourceColumn: Gemba_Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reference
+		dataType: string
+		lineageTag: 91bbb84f-cad8-4670-b304-48a91e9ace5b
+		summarizeBy: none
+		sourceColumn: Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column Batch
+		dataType: string
+		lineageTag: c3cf739c-0eaf-4d72-b6c8-be5d74aaaaca
+		summarizeBy: none
+		sourceColumn: Batch
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERP_RequiredStart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aeffdce2-4e57-496f-b68b-95817981fde2
+		summarizeBy: none
+		sourceColumn: MERP_RequiredStart
+
+		variation Variation
+			isDefault
+			relationship: e958e92e-7fc4-4e3f-95e4-aacba0245e6e
+			defaultHierarchy: LocalDateTable_c9cfc79a-09e0-4f67-b3d1-e1d94b3d3ce3.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MERP_EquipmentNumber
+		dataType: string
+		lineageTag: fb5308ef-51f2-4f3c-921d-46d9bb74c20b
+		summarizeBy: none
+		sourceColumn: MERP_EquipmentNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERP_EquipmentDesc
+		dataType: string
+		lineageTag: deeba191-edff-47b6-8bbd-eb6c30dcf2c5
+		summarizeBy: none
+		sourceColumn: MERP_EquipmentDesc
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERP_FunctionalLocation
+		dataType: string
+		lineageTag: 7f7c809b-7049-425e-8795-1d7a9074473e
+		summarizeBy: none
+		sourceColumn: MERP_FunctionalLocation
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERP_FunctionalLocationDesc
+		dataType: string
+		lineageTag: ac3172f1-057f-4ca5-b6ce-e48355f3595f
+		summarizeBy: none
+		sourceColumn: MERP_FunctionalLocationDesc
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERP_Plant
+		dataType: string
+		lineageTag: 2d2f4d2a-9062-4add-a7ea-f167228fd9b2
+		summarizeBy: none
+		sourceColumn: MERP_Plant
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commentaire
+		dataType: string
+		lineageTag: cae51ce2-64ae-43b6-9e75-e76b67f73248
+		summarizeBy: none
+		sourceColumn: Commentaire
+
+		annotation SummarizationSetBy = Automatic
+
+	column Duration
+		dataType: string
+		lineageTag: 3582acb6-58bb-4802-bc98-22693a453503
+		summarizeBy: none
+		sourceColumn: Duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrevCompletionDate
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 203c7537-aa16-4c09-b5a9-05eced95a007
+		summarizeBy: none
+		sourceColumn: PrevCompletionDate
+
+		variation Variation
+			isDefault
+			relationship: 867050a6-8d04-41d8-9246-55cfa6802f71
+			defaultHierarchy: LocalDateTable_e5b99844-a10e-4bd7-bbdd-5fad7d8cf715.'Hiérarchie de dates'
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column KeyLieuProd
+		dataType: string
+		lineageTag: 52e576f2-639c-4b9b-87d7-5919779e1028
+		summarizeBy: none
+		sourceColumn: KeyLieuProd
+
+		annotation SummarizationSetBy = Automatic
+
+	column TargetColumn3
+		dataType: double
+		lineageTag: 704ebb02-fd2b-4493-888c-e64bb78ae7e1
+		summarizeBy: sum
+		sourceColumn: TargetColumn3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Produit
+		dataType: string
+		lineageTag: be99c532-c33f-403a-b4eb-6388a0ceecbc
+		summarizeBy: none
+		sourceColumn: Produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOOS_Event_Predicted_Start_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b4b1dd4c-4b7d-435e-b25a-d1bb70ceb793
+		summarizeBy: none
+		sourceColumn: DOOS_Event_Predicted_Start_Date
+
+		variation Variation
+			isDefault
+			relationship: 55c1f6d4-9c10-4a25-bd6b-02477895803f
+			defaultHierarchy: LocalDateTable_c3ff9c65-8f7d-46ff-8f35-5acbc7512cd4.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DOOS_LatestSnapShot
+		dataType: string
+		lineageTag: 9d3816ef-3295-4f58-a8d2-381781637249
+		summarizeBy: none
+		sourceColumn: DOOS_LatestSnapShot
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERP_ReferenceNumber
+		dataType: string
+		lineageTag: 28517459-93a1-42bd-9862-d51e2c7144ab
+		summarizeBy: none
+		sourceColumn: MERP_ReferenceNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERP_WO_Calibration_Status
+		dataType: string
+		lineageTag: b81defeb-f558-40b4-8bfe-2c35872b9045
+		summarizeBy: none
+		sourceColumn: MERP_WO_Calibration_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Direction = UPPER(LEFT('Fact'[Description],SEARCH(" ",'Fact'[Description],1,LEN('Fact'[Description])+1)-1))
+		lineageTag: b6408075-d04d-42c9-b7a0-1fb343a08792
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 3Z_Status
+		dataType: string
+		lineageTag: 4eb48410-c049-4b99-9917-d5a17adb3745
+		summarizeBy: none
+		sourceColumn: 3Z_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column VQMS_RIV
+		dataType: string
+		lineageTag: 08ee0505-85e7-46b3-8900-a911efb480b9
+		summarizeBy: none
+		sourceColumn: VQMS_RIV
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 4c83010d-ee1d-4c16-8339-516b8ea9eb48
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commentaires
+		dataType: string
+		lineageTag: d7134964-cdd8-4c38-aed9-72dc1b762e18
+		summarizeBy: none
+		sourceColumn: Commentaires
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stade Composant'
+		dataType: string
+		lineageTag: 7f43887d-c299-4149-a267-2111fbc2877a
+		summarizeBy: none
+		sourceColumn: Stade Composant
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualColumn4PY
+		dataType: double
+		lineageTag: 9c0b73ca-4b57-4d3b-82a2-4977593a41a8
+		summarizeBy: sum
+		sourceColumn: ActualColumn4PY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualColumn3PY
+		dataType: double
+		lineageTag: 449ddc61-bedf-4311-849e-b17d36cfb4f8
+		summarizeBy: sum
+		sourceColumn: ActualColumn3PY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Categorie3
+		dataType: string
+		lineageTag: 837e622a-b177-4b02-a489-6255e06a3c5d
+		summarizeBy: none
+		sourceColumn: Categorie3
+
+		annotation SummarizationSetBy = Automatic
+
+	column TargetName
+		dataType: string
+		lineageTag: d8b06e5a-6586-4f97-a053-1787f5f6f894
+		summarizeBy: none
+		sourceColumn: TargetName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Last_Refresh
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6dd75d30-81ed-4b11-9f94-1731dd8b6ab5
+		summarizeBy: none
+		sourceColumn: Last_Refresh
+
+		variation Variation
+			isDefault
+			relationship: aaffd9ae-f62a-4794-965c-ec12eee9b22f
+			defaultHierarchy: LocalDateTable_fe3f8c71-1235-4b53-97c3-58ae00d8a829.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_PPM
+		dataType: double
+		lineageTag: 8ee092a3-cbde-4411-976d-4577e22cd492
+		summarizeBy: sum
+		sourceColumn: ID_PPM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Gemba_CNC
+		dataType: string
+		lineageTag: 435b38c0-ebfe-41ca-be12-31cdaf4f2e38
+		summarizeBy: none
+		sourceColumn: Gemba_CNC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gemba_PlanificationDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a20410bd-c42b-40c5-a61b-9c0e9fe786d0
+		summarizeBy: none
+		sourceColumn: Gemba_PlanificationDate
+
+		variation Variation
+			isDefault
+			relationship: 994d3db5-751d-4446-9ac0-4fa618ac2925
+			defaultHierarchy: LocalDateTable_f76e4148-dd12-422c-be1a-4da9325a6c2b.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Gemba_RealisationDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2145e8b7-a7fc-44b0-a0a5-75a1820e200d
+		summarizeBy: none
+		sourceColumn: Gemba_RealisationDate
+
+		variation Variation
+			isDefault
+			relationship: 41988679-ed88-4be5-8f24-1dd62432bfac
+			defaultHierarchy: LocalDateTable_dd84a055-7d9d-48f8-b34a-0acb7c33fd34.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Gemba_Statut
+		dataType: string
+		lineageTag: 03170ae1-1872-409a-9029-9d3cb8a22f1a
+		summarizeBy: none
+		sourceColumn: Gemba_Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type_Target
+		dataType: string
+		lineageTag: 34cedb03-4f75-46bf-b2e1-58dfa21ed317
+		summarizeBy: none
+		sourceColumn: Type_Target
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOOS_Event_Start_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a88932e9-e0d8-44a5-8516-49810ea2a300
+		summarizeBy: none
+		sourceColumn: DOOS_Event_Start_Date
+
+		variation Variation
+			isDefault
+			relationship: 45578880-883d-400c-8058-1f80c6bebed1
+			defaultHierarchy: LocalDateTable_502d5267-040b-4e6c-a560-2e481c336d2a.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DOOS_Event_End_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 59d4d2c4-84aa-4d43-8d28-ab29b8bfb019
+		summarizeBy: none
+		sourceColumn: DOOS_Event_End_Date
+
+		variation Variation
+			isDefault
+			relationship: adbd00aa-8f8b-46e6-8d01-849b98285f54
+			defaultHierarchy: LocalDateTable_3ffdd75c-cb86-432b-acb8-093525c1fcd5.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DOOS_Root_Cause_Desc
+		dataType: string
+		lineageTag: 44578aed-f480-4752-9d06-d6b86db56bc2
+		summarizeBy: none
+		sourceColumn: DOOS_Root_Cause_Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column eTDL_Cause
+		dataType: string
+		lineageTag: a1aa043e-368c-4e81-bddb-d34d5b4308f6
+		summarizeBy: none
+		sourceColumn: eTDL_Cause
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL_File
+		dataType: string
+		lineageTag: d886a3a8-b01c-4727-95fa-42d92b43f675
+		summarizeBy: none
+		sourceColumn: URL_File
+
+		annotation SummarizationSetBy = Automatic
+
+	column LinkName
+		dataType: string
+		lineageTag: bdcb77dd-8004-42b4-9a44-9ddc1e3255c4
+		summarizeBy: none
+		sourceColumn: LinkName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Target_MUV_vs_Std
+		dataType: double
+		lineageTag: 82ec4744-eb8c-4f75-ac2f-08107317df6c
+		summarizeBy: sum
+		sourceColumn: Target_MUV_vs_Std
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Temps_Requis
+		dataType: double
+		lineageTag: 10e8e5cd-1a3b-4af9-b747-d48b86d55b38
+		summarizeBy: sum
+		sourceColumn: Temps_Requis
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VQMS_approver
+		dataType: string
+		lineageTag: c0649341-02de-4ae8-a84b-85016dcd7d9c
+		summarizeBy: none
+		sourceColumn: VQMS_approver
+
+		annotation SummarizationSetBy = Automatic
+
+	column VQMS_current_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 23081ee8-c7f2-472e-b836-f4a4be234ee5
+		summarizeBy: sum
+		sourceColumn: VQMS_current_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column VQMS_target_residual_level
+		dataType: int64
+		formatString: 0
+		lineageTag: c74c0361-d209-4247-af64-51c429a2688d
+		summarizeBy: sum
+		sourceColumn: VQMS_target_residual_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column VQMS_risk_accountable_owner
+		dataType: string
+		lineageTag: e4ac7826-068d-43b4-83d3-cf0fe13d9932
+		summarizeBy: none
+		sourceColumn: VQMS_risk_accountable_owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column VQMS_risk_author
+		dataType: string
+		lineageTag: a57e0547-d02f-41e9-82ce-c3c7dec52007
+		summarizeBy: none
+		sourceColumn: VQMS_risk_author
+
+		annotation SummarizationSetBy = Automatic
+
+	column IRD_Groupe
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9f27deaa-2b85-40bc-bb32-4b77f92b7b15
+		summarizeBy: none
+		sourceColumn: IRD_Groupe
+
+		annotation SummarizationSetBy = Automatic
+
+	column Secteur
+		dataType: string
+		lineageTag: 7021d864-1962-460a-ac7f-88453403f394
+		summarizeBy: none
+		sourceColumn: Secteur
+
+		annotation SummarizationSetBy = Automatic
+
+	column PerteStd€
+		dataType: double
+		lineageTag: 202aabd4-e7e7-487a-aca9-5cb1c1ceda96
+		summarizeBy: sum
+		sourceColumn: PerteStd€
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MERP_SystemStatus
+		dataType: string
+		lineageTag: d0f579d5-5e23-40b6-a9cb-6aed5ef1d8bf
+		summarizeBy: none
+		sourceColumn: MERP_SystemStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Localisation
+		dataType: string
+		lineageTag: 45498042-47df-44e1-9581-1b2ac499c6b7
+		summarizeBy: none
+		sourceColumn: Localisation
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocalisationGPS
+		dataType: string
+		lineageTag: 77f7726a-a2b3-4b97-91ec-d3922fe00cf5
+		summarizeBy: none
+		sourceColumn: LocalisationGPS
+
+		annotation SummarizationSetBy = Automatic
+
+	column EBT_ResteActivite
+		dataType: string
+		lineageTag: 288f4c47-2bfc-4246-9890-cf51983561ba
+		summarizeBy: none
+		sourceColumn: EBT_ResteActivite
+
+		annotation SummarizationSetBy = Automatic
+
+	column EBT_Mat/Bat
+		dataType: string
+		lineageTag: fa92c4ad-2894-4bb0-a527-ae937b7dea6b
+		summarizeBy: none
+		sourceColumn: EBT_Mat/Bat
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'EBT_Genealogie.ResteActiviteP'
+		dataType: string
+		lineageTag: 7709cb0d-458a-47fa-a5ed-2b752ce74772
+		summarizeBy: none
+		sourceColumn: EBT_Genealogie.ResteActiviteP
+
+		annotation SummarizationSetBy = Automatic
+
+	column EBT_Batch_Color
+		dataType: string
+		lineageTag: d43c64c7-9fe4-47f0-8f02-010ed42ef55b
+		summarizeBy: none
+		sourceColumn: EBT_Batch_Color
+
+		annotation SummarizationSetBy = Automatic
+
+	column EBT_Batch_Is_NonRespect
+		dataType: string
+		lineageTag: 9a744986-8bef-4701-8483-25e4c27be1a3
+		summarizeBy: none
+		sourceColumn: EBT_Batch_Is_NonRespect
+
+		annotation SummarizationSetBy = Automatic
+
+	column EBT_Categorie_NonRespect
+		dataType: string
+		lineageTag: 58ea10ef-1084-4c52-8f43-7d2255560d49
+		summarizeBy: none
+		sourceColumn: EBT_Categorie_NonRespect
+
+		annotation SummarizationSetBy = Automatic
+
+	column KeyCC_FL
+		dataType: string
+		lineageTag: 9215fc08-9ead-49fe-8b1a-5d4b668d79a2
+		summarizeBy: none
+		sourceColumn: KeyCC_FL
+
+		annotation SummarizationSetBy = Automatic
+
+	column EBT_Ope_Actual_finish
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 60fb8de3-5ceb-49d9-9ed7-7a2a1f2c168a
+		summarizeBy: none
+		sourceColumn: EBT_Ope_Actual_finish
+
+		variation Variation
+			isDefault
+			relationship: abdd0394-0ef9-413e-8447-0b310ac854fd
+			defaultHierarchy: LocalDateTable_934eebdc-5e22-4cf1-a9cc-f36ad9727d80.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column InspectionLot
+		dataType: string
+		lineageTag: ee11cf0d-bd0e-422e-8cd7-91c23a490e15
+		summarizeBy: none
+		sourceColumn: InspectionLot
+
+		annotation SummarizationSetBy = Automatic
+
+	column RE_ErreurHumaine
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 914e60b4-d01c-4f0c-a35c-56c4f2ef2bdf
+		summarizeBy: none
+		sourceColumn: RE_ErreurHumaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column Timephase[Timephase]
+		dataType: string
+		lineageTag: 07e85529-d691-41dc-9a12-d4451ee0f078
+		summarizeBy: none
+		sourceColumn: Timephase[Timephase]
+
+		annotation SummarizationSetBy = Automatic
+
+	column VQMS_Risk_Description
+		dataType: string
+		lineageTag: 78cd8b16-1b4b-4c9c-8797-7bdc33a3b3f2
+		summarizeBy: none
+		sourceColumn: VQMS_Risk_Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lift_sample_received_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7ec1dcec-25dd-47c0-b127-50ac164ca47f
+		summarizeBy: none
+		sourceColumn: Lift_sample_received_date
+
+		variation Variation
+			isDefault
+			relationship: d4a28766-68fc-4b17-8be1-7596936f46cd
+			defaultHierarchy: LocalDateTable_c82c7c71-171f-4eb8-9858-364620f826df.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenClose
+		dataType: string
+		lineageTag: 6f92a6c0-8d0f-4ebe-8df3-342d2f230f2b
+		summarizeBy: none
+		sourceColumn: OpenClose
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lift_Method_Status
+		dataType: string
+		lineageTag: b65db54f-d3e0-4460-9b1a-e794ba83f52e
+		summarizeBy: none
+		sourceColumn: Lift_Method_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lift_Method_Status_Color
+		dataType: string
+		lineageTag: 61103f37-9cf5-4ce7-a0b1-ae8e946c1dee
+		summarizeBy: none
+		sourceColumn: Lift_Method_Status_Color
+
+		annotation SummarizationSetBy = Automatic
+
+	column Method_ShortName
+		dataType: string
+		lineageTag: c668a8dc-2f63-4572-a862-534e0798ab06
+		summarizeBy: none
+		sourceColumn: Method_ShortName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IDProfit
+		dataType: string
+		lineageTag: 20667850-011c-4b0f-b8b4-5ea5ecba22b6
+		summarizeBy: none
+		sourceColumn: IDProfit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_Categorie1
+		dataType: int64
+		formatString: 0
+		lineageTag: 3df53a0e-3947-4db2-a4d7-43714a2d7aec
+		summarizeBy: sum
+		sourceColumn: Order_Categorie1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_Categorie2
+		dataType: int64
+		formatString: 0
+		lineageTag: 704505c3-777f-44e4-9fa1-8607a9ed3c20
+		summarizeBy: sum
+		sourceColumn: Order_Categorie2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_Description
+		dataType: int64
+		formatString: 0
+		lineageTag: 271e84ca-c1ab-4368-b83d-ca59e1b52ee8
+		summarizeBy: sum
+		sourceColumn: Order_Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Text
+		dataType: string
+		lineageTag: 769801b4-9e66-41bb-86b5-23ac7d94b959
+		summarizeBy: none
+		sourceColumn: PPM_Text
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Escaladed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3f0fd0b8-c4e5-4920-b65b-002faac06e0e
+		summarizeBy: none
+		sourceColumn: PPM_Escaladed
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Shared
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5b28808e-7830-4821-bbda-1ef939da904b
+		summarizeBy: none
+		sourceColumn: PPM_Shared
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Date1
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6ebb50bc-ad9b-411f-a26f-7bc84c7c50df
+		summarizeBy: none
+		sourceColumn: PPM_Date1
+
+		variation Variation
+			isDefault
+			relationship: b866b686-18e8-4a03-832b-e87a826d2e4b
+			defaultHierarchy: LocalDateTable_aa05d032-aea0-4432-99e1-c046a923c1d3.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Date2
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b9f45d24-7530-40d3-be60-02d3a99f39a7
+		summarizeBy: none
+		sourceColumn: PPM_Date2
+
+		variation Variation
+			isDefault
+			relationship: 0550360f-7aa7-4502-999f-1998a2681a1c
+			defaultHierarchy: LocalDateTable_881f602a-1f33-4832-9351-9a79212ff6e8.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Date3
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f8a7f1bb-d066-4923-a0e2-706dfcda281f
+		summarizeBy: none
+		sourceColumn: PPM_Date3
+
+		variation Variation
+			isDefault
+			relationship: 51a8ce22-d6ef-4e88-8dd5-f8452213440e
+			defaultHierarchy: LocalDateTable_a009c880-3bff-46b9-a609-47db7d67294a.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Date4
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 1af09946-e9c9-4e8b-8d3a-f9731dff8d2d
+		summarizeBy: none
+		sourceColumn: PPM_Date4
+
+		variation Variation
+			isDefault
+			relationship: b78c560a-8d56-4bf6-99db-57a2b48d5202
+			defaultHierarchy: LocalDateTable_03c643c5-d4c4-4c6f-9af2-7b7559b124ab.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Date5
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6ef466b3-a1c0-43a3-b6b6-f5ea466c5f71
+		summarizeBy: none
+		sourceColumn: PPM_Date5
+
+		variation Variation
+			isDefault
+			relationship: 839a6b9e-8a0b-409d-9558-f7e573e48c94
+			defaultHierarchy: LocalDateTable_878a12ee-459b-4244-a042-f758a846a879.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Action
+		dataType: string
+		lineageTag: 9da9a72d-3164-45f9-b38b-66bfe5179b71
+		summarizeBy: none
+		sourceColumn: PPM_Action
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_OccA1
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6de39916-a9e1-4403-9b5c-8c003ad9b1bb
+		summarizeBy: none
+		sourceColumn: PPM_OccA1
+
+		variation Variation
+			isDefault
+			relationship: 60870508-b9a0-4287-87ae-9b93aeba21bc
+			defaultHierarchy: LocalDateTable_6e9f8c25-bd1d-446d-ab1f-3b58d9bbcf8c.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_OccA2
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f4bb1258-dbd1-41d1-bc98-1e458300a11c
+		summarizeBy: none
+		sourceColumn: PPM_OccA2
+
+		variation Variation
+			isDefault
+			relationship: e7ab8836-74c3-4484-965f-7419d582078f
+			defaultHierarchy: LocalDateTable_0d6edf01-9cf7-4d63-91b4-9121ea6785f7.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_OccA3
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0f650fc5-2030-44f9-999d-20c92bf7ffba
+		summarizeBy: none
+		sourceColumn: PPM_OccA3
+
+		variation Variation
+			isDefault
+			relationship: 9464f796-b47b-4e87-90f9-de168e2a2901
+			defaultHierarchy: LocalDateTable_544479fe-d284-40f5-9132-eb00831117e3.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Text1
+		dataType: string
+		lineageTag: 05917a5e-a05c-4c24-8f66-6cdb1f3d85fa
+		summarizeBy: none
+		sourceColumn: PPM_Text1
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Text2
+		dataType: string
+		lineageTag: f73edf87-4a6a-4380-a2d7-aebd4cb08b96
+		summarizeBy: none
+		sourceColumn: PPM_Text2
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Text3
+		dataType: string
+		lineageTag: 43eaf8f0-4f5a-40eb-8016-8cfe571b8883
+		summarizeBy: none
+		sourceColumn: PPM_Text3
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Text4
+		dataType: string
+		lineageTag: 3b3efcdd-00ea-4dca-848e-49ad3daa0378
+		summarizeBy: none
+		sourceColumn: PPM_Text4
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Text5
+		dataType: string
+		lineageTag: af8f4834-159f-4de6-865f-e15073396610
+		summarizeBy: none
+		sourceColumn: PPM_Text5
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Status1
+		dataType: string
+		lineageTag: 03bb1f75-a0f8-445a-aa3b-2a9fb50e571f
+		summarizeBy: none
+		sourceColumn: PPM_Status1
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Status2
+		dataType: string
+		lineageTag: b1128c54-068d-4709-a703-2219b8aa40a6
+		summarizeBy: none
+		sourceColumn: PPM_Status2
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Status3
+		dataType: string
+		lineageTag: 90d2ebd2-3147-4833-9502-4c61171e6738
+		summarizeBy: none
+		sourceColumn: PPM_Status3
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Status4
+		dataType: string
+		lineageTag: 842bd9fd-82dd-43a3-9847-7cc056f34899
+		summarizeBy: none
+		sourceColumn: PPM_Status4
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_Status5
+		dataType: string
+		lineageTag: 8158af15-5b2a-4c12-b7f6-50c8626a9190
+		summarizeBy: none
+		sourceColumn: PPM_Status5
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_IsPS
+		dataType: string
+		lineageTag: fbf909f7-3f3f-4334-9edc-ec05b5955c53
+		summarizeBy: none
+		sourceColumn: PPM_IsPS
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_OntimeOverdue
+		dataType: string
+		lineageTag: 225dcd35-3cdd-47f9-b85e-081f5b234b3f
+		summarizeBy: none
+		sourceColumn: PPM_OntimeOverdue
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_OntimeOverdue1
+		dataType: string
+		lineageTag: 5baf82e8-c962-4edb-ab06-b0e2fc7fde37
+		summarizeBy: none
+		sourceColumn: PPM_OntimeOverdue1
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_OntimeOverdue2
+		dataType: string
+		lineageTag: 560b3018-69aa-4d0c-9c11-b7f2b24d2f90
+		summarizeBy: none
+		sourceColumn: PPM_OntimeOverdue2
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_OntimeOverdue3
+		dataType: string
+		lineageTag: b2c99748-b6a9-4567-ada6-513eb688ce3e
+		summarizeBy: none
+		sourceColumn: PPM_OntimeOverdue3
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_OntimeOverdue4
+		dataType: string
+		lineageTag: 246e503a-e1b9-46fe-9b7f-d920d1adf92c
+		summarizeBy: none
+		sourceColumn: PPM_OntimeOverdue4
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_OntimeOverdue5
+		dataType: string
+		lineageTag: 4d8ddff4-2ac9-4e4a-b87a-0b64a9e74c7e
+		summarizeBy: none
+		sourceColumn: PPM_OntimeOverdue5
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPM_TopProblem
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 72c1a15c-28cc-4bbf-ab32-b8e95e8b919d
+		summarizeBy: none
+		sourceColumn: PPM_TopProblem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 8484de65-ec1d-4be7-ad1d-20424da4a963
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column DatePrevCloture
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d4bd1265-99d6-4be2-b975-43b5ca4daf82
+		summarizeBy: none
+		sourceColumn: DatePrevCloture
+
+		variation Variation
+			isDefault
+			relationship: 9f2bc84f-0fe4-47dc-9c27-44ef3dc7fdbc
+			defaultHierarchy: LocalDateTable_f56148cd-517e-4040-a27c-9944f19fa301.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Current
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dfe28b55-7d96-489b-99b8-5924d40114df
+		summarizeBy: none
+		sourceColumn: Current
+
+		annotation SummarizationSetBy = Automatic
+
+	column Timeliness
+		dataType: string
+		lineageTag: 51d939dd-425d-42cd-801a-4341b7d782d1
+		summarizeBy: none
+		sourceColumn: Timeliness
+
+		annotation SummarizationSetBy = Automatic
+
+	column ARisque
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6f44540f-9512-4682-8434-16c00d9c3be6
+		summarizeBy: none
+		sourceColumn: ARisque
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERP_WO_Review_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 54603852-4bb3-4fde-a7c6-8a9f0087bd32
+		summarizeBy: none
+		sourceColumn: MERP_WO_Review_Date
+
+		variation Variation
+			isDefault
+			relationship: f0dce190-c5f0-4af7-b416-4b5b2d36602f
+			defaultHierarchy: LocalDateTable_46a732e7-09f4-4323-827c-8c289b0ca799.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MERP_WO_Review_Due_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0aa5fed2-184d-4988-b15e-9f6733efdf71
+		summarizeBy: none
+		sourceColumn: MERP_WO_Review_Due_Date
+
+		variation Variation
+			isDefault
+			relationship: fa063a1e-ebe7-45b0-8075-19f08b4886aa
+			defaultHierarchy: LocalDateTable_dffbb58e-6152-4ad5-881e-8d6ca0b56d7c.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RefDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2b3796f9-449d-4f57-92aa-94dd5e6a0204
+		summarizeBy: none
+		sourceColumn: RefDate
+
+		variation Variation
+			isDefault
+			relationship: ff2b5e97-4b3e-4285-b38b-46eacb5b5726
+			defaultHierarchy: LocalDateTable_0f19a61e-29b3-4cab-b4ca-3553fd07b070.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Workflow_infos
+		dataType: string
+		lineageTag: c0ce01e7-03c5-41da-995a-ed4be312b945
+		summarizeBy: none
+		sourceColumn: Workflow_infos
+
+		annotation SummarizationSetBy = Automatic
+
+	column VQMS_Repeat
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1451e11d-a529-41e6-8d49-64b61ee74a5f
+		summarizeBy: none
+		sourceColumn: VQMS_Repeat
+
+		annotation SummarizationSetBy = Automatic
+
+	column VQMS_DefectLocation
+		dataType: string
+		lineageTag: 742c13e6-bc4b-4f61-833a-bf8e369f495b
+		summarizeBy: none
+		sourceColumn: VQMS_DefectLocation
+
+		annotation SummarizationSetBy = Automatic
+
+	column VQMS_DateIssueOccured
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 16f402d3-3e99-455d-aad9-2b56dba23481
+		summarizeBy: none
+		sourceColumn: VQMS_DateIssueOccured
+
+		variation Variation
+			isDefault
+			relationship: 4e911e5b-6ac0-4e11-81e5-50216fac3f31
+			defaultHierarchy: LocalDateTable_71762e9e-0f28-455c-8dea-5d4cbaaf8a40.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VQMS_DateDetected
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f1dce18e-26de-41ce-865a-5d578ce77ecc
+		summarizeBy: none
+		sourceColumn: VQMS_DateDetected
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CAPA_Step
+		dataType: string
+		lineageTag: 56103022-0823-4889-bfda-d1c4c452d350
+		summarizeBy: none
+		sourceColumn: CAPA_Step
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsExpandInvestigation
+		dataType: string
+		lineageTag: 5df45195-d2c8-4f3f-b728-0aaf81489391
+		summarizeBy: none
+		sourceColumn: IsExpandInvestigation
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpandInvestigationDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b2a27ac7-95a9-47a1-afee-699d5c534a75
+		summarizeBy: none
+		sourceColumn: ExpandInvestigationDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ParentMudID
+		dataType: string
+		lineageTag: 6591df38-bf54-4b47-9b51-4e2402b11bf0
+		summarizeBy: none
+		sourceColumn: ParentMudID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentDueDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 21c44155-b5c9-4f16-9f91-27446b2fb276
+		summarizeBy: none
+		sourceColumn: ParentDueDate
+
+		variation Variation
+			isDefault
+			relationship: e301a90d-655f-4d7f-8965-3ffe602a624a
+			defaultHierarchy: LocalDateTable_d5c5b366-105c-4374-a957-19d261a9e9c2.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column #IL_Impacted_Pack
+		dataType: int64
+		formatString: 0
+		lineageTag: 1093ef9a-3b18-42fb-a4ec-692bd85b5ffb
+		summarizeBy: sum
+		sourceColumn: #IL_Impacted_Pack
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinIED_Pack
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ab70b53a-48c0-4f70-adf0-d1199d87a0e4
+		summarizeBy: none
+		sourceColumn: MinIED_Pack
+
+		variation Variation
+			isDefault
+			relationship: cb806a76-0539-4920-98c4-14041881c2be
+			defaultHierarchy: LocalDateTable_822deaf7-51d5-4b7e-93f9-87d080d45533.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Origine
+		dataType: string
+		lineageTag: 9f1c0341-e52c-44a6-b0e3-56bbb91fa41f
+		summarizeBy: none
+		sourceColumn: Origine
+
+		annotation SummarizationSetBy = Automatic
+
+	column #IL_All_Stages
+		dataType: int64
+		formatString: 0
+		lineageTag: befd702d-8445-4c75-b6f1-3762663deb4f
+		summarizeBy: sum
+		sourceColumn: #IL_All_Stages
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinIED_AllStages
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e380a5c3-d60c-4d3d-ace9-9352a1eabe3c
+		summarizeBy: none
+		sourceColumn: MinIED_AllStages
+
+		variation Variation
+			isDefault
+			relationship: 2b387a16-af1a-4462-90b9-66eddd36e789
+			defaultHierarchy: LocalDateTable_6b56136d-8fc6-4767-bf2c-b53ad01b744c.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VQMS_ProductType
+		dataType: string
+		lineageTag: b10471e9-9649-437f-ba31-7fbe13a78bc2
+		summarizeBy: none
+		sourceColumn: VQMS_ProductType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Qty_Pack
+		dataType: double
+		lineageTag: 0b68afc0-741a-4acb-a0ef-3288a96180f0
+		summarizeBy: sum
+		sourceColumn: Qty_Pack
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Stock_Pack
+		dataType: double
+		lineageTag: 7fb70e89-297c-4821-8632-d7ba054688da
+		summarizeBy: sum
+		sourceColumn: Stock_Pack
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Qty_AllStages
+		dataType: double
+		lineageTag: 36cba80e-83bf-43dd-8502-63e5202e3204
+		summarizeBy: sum
+		sourceColumn: Qty_AllStages
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Stock_AllStages
+		dataType: double
+		lineageTag: 79a21ac8-7d4d-44ff-8c52-e30d43bfb064
+		summarizeBy: sum
+		sourceColumn: Stock_AllStages
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5398b092-3d8a-47e0-991a-844656daf727
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: f0bbd640-0c9c-4285-bae7-4d7653c329de
+			defaultHierarchy: LocalDateTable_93b56817-33ac-442b-84e2-2be5bcffa620.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ParentNom
+		dataType: string
+		lineageTag: f012e55a-aa2b-43e1-aaa4-b56c3f4ba7e5
+		summarizeBy: none
+		sourceColumn: ParentNom
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner (Nom)' = LOOKUPVALUE(DimEmploye[Nom],DimEmploye[MudId],'Fact'[MudID])
+		lineageTag: 14ed9c2e-3a88-4185-afff-ca3f998766e3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner (Direction)' =
+			//LOOKUPVALUE(DimEmploye[Level2],DimEmploye[MudId],'Fact'[MudID])
+			VAR Loc = LOOKUPVALUE(DimEmploye[Localisation], DimEmploye[MudId], 'Fact'[MudID])
+			VAR L1  = LOOKUPVALUE(DimEmploye[Level1], DimEmploye[MudId], 'Fact'[MudID])
+			VAR L2  = LOOKUPVALUE(DimEmploye[Level2], DimEmploye[MudId], 'Fact'[MudID])
+			RETURN
+			IF(Loc = "Site", L2, L1)
+		lineageTag: 0eb36776-4fad-45a9-8c2c-5b63a4116f99
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e6c89684-b8cf-474d-afda-b1b34585842a
+		summarizeBy: none
+		sourceColumn: Modified
+
+		variation Variation
+			isDefault
+			relationship: d8215e95-64a9-4946-b3b9-04ff59987f42
+			defaultHierarchy: LocalDateTable_a4d80aed-a0a1-41aa-b733-e3312d68b259.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e4da46d4-35ca-487a-b9ea-f53e0269613d
+		summarizeBy: none
+		sourceColumn: Created
+
+		variation Variation
+			isDefault
+			relationship: 7ea0a811-8507-4585-9a24-13719fe5c443
+			defaultHierarchy: LocalDateTable_bbee4607-2a8a-48b8-b058-180c22c8249f.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Task_Code_Text
+		dataType: string
+		lineageTag: ffb57a25-13ed-4234-b75d-45be1c9eb147
+		summarizeBy: none
+		sourceColumn: Task_Code_Text
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_OnTime_Overdue
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c4d016d2-8fc6-45fe-aeff-46046774dee1
+		summarizeBy: sum
+		sourceColumn: Order_OnTime_Overdue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentDescription
+		dataType: string
+		lineageTag: 6fa4f25a-1044-45c0-82cc-1365fd4e6ad3
+		summarizeBy: none
+		sourceColumn: ParentDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column VQMS_ResultType
+		dataType: string
+		lineageTag: 7ff76467-76e4-4ce3-8680-823af78cb904
+		summarizeBy: none
+		sourceColumn: VQMS_ResultType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categorie4
+		dataType: string
+		lineageTag: 7a4995fd-9047-4034-b71c-e2023994bc2f
+		summarizeBy: none
+		sourceColumn: Categorie4
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERP_MaintenanceActivityType
+		dataType: string
+		lineageTag: 7e21daeb-848a-41cd-bf88-ab9defd33eeb
+		summarizeBy: none
+		sourceColumn: MERP_MaintenanceActivityType
+
+		annotation SummarizationSetBy = Automatic
+
+	column MERP_PM_ImpactAssessment_CompletionDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 57b424ab-5966-4ae4-bad2-ecf814ea5887
+		summarizeBy: none
+		sourceColumn: MERP_PM_ImpactAssessment_CompletionDate
+
+		variation Variation
+			isDefault
+			relationship: 27c35471-5f75-40d5-86dc-6cd8fdb15a66
+			defaultHierarchy: LocalDateTable_acd9a8bd-f9cd-4de0-b168-6e4603e6eb41.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MERP_PM_Delai_ImpactAssessment
+		dataType: int64
+		formatString: 0
+		lineageTag: 61e6f7ec-0581-4522-ba07-468453850743
+		summarizeBy: sum
+		sourceColumn: MERP_PM_Delai_ImpactAssessment
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHC_Step
+		dataType: string
+		lineageTag: 1b02a4f4-706e-44ef-95b4-fd5f963976ff
+		summarizeBy: none
+		sourceColumn: CHC_Step
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact = m
+		mode: import
+		queryGroup: Fact
+		source = ```
+				let
+				    Source = Table.Combine({Fact_Objectifs, Fact_Pertes, Fact_ArretProd, Fact_Lift, Fact_eGemba, FactReinjections, Fact_Logstique, Fact_Volumes, Fact_OneGPS, Fact_FinanceTransformation, Fact_OEE, Fact_eGembaVisite, FactFicheIncident, FactTourDeLigne, Fact_GPS, Fact_Formation, FacteGembaAction, Fact_Risks, Fact_SSE, Fact_3Z, Fact_EDR_PPM, Fact_VeevaDocsforPPM, Fact_MyLearning, FactEBT_PPM, Fact_RM, Fact_WO_PPM, Fact_MLT, Fact_RH, Fact_PPM, Fact_VQMS_Actions_Events, Fact_Notif_MERP, Fact_KPI_From_OEPD, Fact_Batch_Release_ForPPM, Fact_SCR_ManualDataEntry,Fact_Manual_For_PPM}),
+				    #"Valeur remplacée" = Table.ReplaceValue(Source,"",null,Replacer.ReplaceValue,{"Id"}),
+				    #"Personnalisée ajoutée" = Table.AddColumn(#"Valeur remplacée", "Order_OnTime_Overdue", each if [#"OnTime / Overdue"] = "Overdue" then  1
+				else if [#"OnTime / Overdue"] = "Ontime" then 2 
+				else if [#"OnTime / Overdue"] = "OnTime" then 2
+				else 3,  Int64.Type)
+				in
+				    #"Personnalisée ajoutée"
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

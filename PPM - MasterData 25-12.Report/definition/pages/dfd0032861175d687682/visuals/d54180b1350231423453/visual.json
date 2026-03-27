@@ -1,0 +1,147 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "d54180b1350231423453",
+  "position": {
+    "x": 137.11788854238245,
+    "y": 60.620540197684868,
+    "z": 2,
+    "height": 299.49433550046689,
+    "width": 1060.8594534594852,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCalendar"
+                    }
+                  },
+                  "Property": "MonthYear"
+                }
+              },
+              "queryRef": "DimCalendar.MonthYear",
+              "nativeQueryRef": "MonthYear",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures Affichage"
+                    }
+                  },
+                  "Property": "Actual Base YTD"
+                }
+              },
+              "queryRef": "Mesures Affichage.Actual Base YTD",
+              "nativeQueryRef": "Actual Base YTD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures Affichage"
+                    }
+                  },
+                  "Property": "Target Base YTD"
+                }
+              },
+              "queryRef": "Mesures Affichage.Target Base YTD",
+              "nativeQueryRef": "Target Base YTD"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "-1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8030c4e51d503d3cd86c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCalendar"
+              }
+            },
+            "Property": "CurrentMonth"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "7ea47847db6a2560a01d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Mesures Affichage"
+              }
+            },
+            "Property": "Target Base YTD"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b5494f5de234bdb73c61",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Mesures Affichage"
+              }
+            },
+            "Property": "Actual Base YTD"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "941bf00eca486c2cb128",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCalendar"
+              }
+            },
+            "Property": "MonthYear"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

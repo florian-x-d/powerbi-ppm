@@ -1,0 +1,411 @@
+table DimMaterial
+	lineageTag: cb65c62c-7a05-4aa7-87c6-a3fb2119d567
+
+	column Material
+		dataType: string
+		lineageTag: 641280fe-ef08-45bd-80c3-82cb2bd8c25f
+		summarizeBy: none
+		sourceColumn: Material
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 74a46ba4-81a5-4f38-8966-a988fcfad2a8
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MRP Controller'
+		dataType: string
+		lineageTag: 058c9ce5-1e7e-43cb-8668-44b823c14163
+		summarizeBy: none
+		sourceColumn: MRP Controller
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MRP Type'
+		dataType: string
+		lineageTag: 837a5ecb-c8e9-4f9f-9628-89071e8b22fd
+		summarizeBy: none
+		sourceColumn: MRP Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Class SKU'
+		dataType: string
+		lineageTag: 365763fe-ab12-425a-ae73-6c1b1fe18fc9
+		summarizeBy: none
+		sourceColumn: Class SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardCost
+		dataType: double
+		lineageTag: babc9cdd-d685-41d4-b4ea-f31fa006a637
+		summarizeBy: sum
+		sourceColumn: StandardCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Material Type'
+		dataType: string
+		lineageTag: c029c0ed-b688-4746-9631-74992e254b45
+		summarizeBy: none
+		sourceColumn: Material Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column GENERICPRODUCT
+		dataType: string
+		lineageTag: 1c1e17db-85d9-4ffd-a44a-22ace4ed9102
+		summarizeBy: none
+		sourceColumn: GENERICPRODUCT
+
+		annotation SummarizationSetBy = Automatic
+
+	column STAGE
+		dataType: string
+		lineageTag: 4b730830-2c44-42b1-9f0c-c719fc4a4918
+		summarizeBy: none
+		sourceColumn: STAGE
+
+		annotation SummarizationSetBy = Automatic
+
+	column STRENGTH
+		dataType: string
+		lineageTag: a1792114-79cb-4a04-abc7-5ce641c79cfb
+		summarizeBy: none
+		sourceColumn: STRENGTH
+
+		annotation SummarizationSetBy = Automatic
+
+	column STRENGTHUOM
+		dataType: string
+		lineageTag: a2615e50-fc82-472a-8514-84bd96383ee4
+		summarizeBy: none
+		sourceColumn: STRENGTHUOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOSE
+		dataType: string
+		lineageTag: d136da60-e181-48f7-a4b5-87bb216e597a
+		summarizeBy: none
+		sourceColumn: DOSE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MARKET
+		dataType: string
+		lineageTag: 34f37ead-8792-4086-9f15-dd75a07588f2
+		summarizeBy: none
+		sourceColumn: MARKET
+
+		annotation SummarizationSetBy = Automatic
+
+	column FAMILLE_SCP
+		dataType: string
+		lineageTag: 68909bd5-d66a-41c6-adee-fcb1e9b5950d
+		summarizeBy: none
+		sourceColumn: FAMILLE_SCP
+
+		annotation SummarizationSetBy = Automatic
+
+	column TYPE_CONDT
+		dataType: string
+		lineageTag: 1c7a2949-aa1d-4793-a2cf-0033f93c8797
+		summarizeBy: none
+		sourceColumn: TYPE_CONDT
+
+		annotation SummarizationSetBy = Automatic
+
+	column EVOLUTION
+		dataType: string
+		lineageTag: 256cb497-9ddd-4042-aa7e-ad17f2a2e200
+		summarizeBy: none
+		sourceColumn: EVOLUTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column NbParPal
+		dataType: double
+		lineageTag: b091e3b0-23f0-48dc-b829-f31541d7145a
+		summarizeBy: sum
+		sourceColumn: NbParPal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column STAT
+		dataType: string
+		lineageTag: b3edef66-a40f-47d0-ac61-7b1b288c1fa6
+		summarizeBy: none
+		sourceColumn: STAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONV_FACTOR
+		dataType: double
+		lineageTag: f5dfa63d-6dba-4e9f-91a1-ee7f77f25648
+		summarizeBy: sum
+		sourceColumn: CONV_FACTOR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CONV_UNITE
+		dataType: string
+		lineageTag: c4af2794-e381-4767-81b3-8440eab28df4
+		summarizeBy: none
+		sourceColumn: CONV_UNITE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Material Group'
+		dataType: string
+		lineageTag: 17ac0d53-8a57-4eb7-aa45-a0644c4d6569
+		summarizeBy: none
+		sourceColumn: Material Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column BaseUnit
+		dataType: string
+		lineageTag: ccfd0b36-734b-409b-ad1f-130206d59e7b
+		summarizeBy: none
+		sourceColumn: BaseUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column LAST_UPDATE_BY
+		dataType: string
+		lineageTag: 4c9eca71-e7b7-49c6-ac94-4bacf4a3eb67
+		summarizeBy: none
+		sourceColumn: LAST_UPDATE_BY
+
+		annotation SummarizationSetBy = Automatic
+
+	column LAST_UPDATE_ON
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8cafdba3-7511-48dd-a97d-6c84761ce3b0
+		summarizeBy: none
+		sourceColumn: LAST_UPDATE_ON
+
+		variation Variation
+			isDefault
+			relationship: f0321eb6-2635-443d-a000-42a8bc90a07b
+			defaultHierarchy: LocalDateTable_82b5434e-c35b-4bd5-9fa6-453744dad81a.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Material Status'
+		dataType: string
+		lineageTag: 74e2a495-e1e5-4850-af8c-d3609b925ab0
+		summarizeBy: none
+		sourceColumn: Material Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriceUnit
+		dataType: double
+		lineageTag: 676bd504-7bf7-4ec2-b59a-154a637a3f9b
+		summarizeBy: sum
+		sourceColumn: PriceUnit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StandardPrice
+		dataType: double
+		lineageTag: 6fe59e60-21f1-4cfb-b88e-e476e54e55ed
+		summarizeBy: sum
+		sourceColumn: StandardPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Min Lot Size'
+		dataType: double
+		lineageTag: ef6d01e8-864f-407f-9375-42354dc148d8
+		summarizeBy: sum
+		sourceColumn: Min Lot Size
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Rounding value'
+		dataType: double
+		lineageTag: 0a2c9239-d6ae-409a-9d8a-137da31ac087
+		summarizeBy: sum
+		sourceColumn: Rounding value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VS
+		dataType: string
+		lineageTag: 2d960cab-3048-400f-bc47-6bfbe6d23222
+		summarizeBy: none
+		sourceColumn: VS
+
+		annotation SummarizationSetBy = Automatic
+
+	column Process
+		dataType: string
+		lineageTag: 4fe3babd-a843-41e5-abfd-45454de0d760
+		summarizeBy: none
+		sourceColumn: Process
+
+		annotation SummarizationSetBy = Automatic
+
+	column EBT_Area_Stage
+		dataType: string
+		lineageTag: 5bdabf27-a714-4e51-8524-6e96922f8178
+		summarizeBy: none
+		sourceColumn: EBT_Area_Stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductMLT
+		dataType: string
+		lineageTag: 88ec46f8-4e4a-4cbc-8d81-afc2b0cb1fb9
+		summarizeBy: none
+		sourceColumn: ProductMLT
+
+		annotation SummarizationSetBy = Automatic
+
+	column EBT_LOGO
+		dataType: string
+		lineageTag: 8b8f1746-4084-4f00-b49e-a8b1879f19e7
+		summarizeBy: none
+		sourceColumn: EBT_LOGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column AREA
+		dataType: string
+		lineageTag: 48a81583-eec5-4674-b86e-30757f9725e3
+		summarizeBy: none
+		sourceColumn: AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mat. Grouping'
+		dataType: string
+		lineageTag: a224b68d-ea03-44f2-9421-abf35128c837
+		summarizeBy: none
+		sourceColumn: Mat. Grouping
+
+		annotation SummarizationSetBy = Automatic
+
+	column AlternativeUnit
+		dataType: string
+		lineageTag: 2ac34c4b-b784-4be6-8fc5-2a487ad74b89
+		summarizeBy: none
+		sourceColumn: AlternativeUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column VMI
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 85b7333c-4f60-4ed3-b11e-c383273a6b37
+		summarizeBy: none
+		sourceColumn: VMI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Famille controleur'
+		dataType: string
+		lineageTag: a1e3b9b2-4cef-4307-b487-126069b13561
+		summarizeBy: none
+		sourceColumn: Famille controleur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Famille
+		dataType: string
+		lineageTag: 94d52e65-aa95-49f7-a643-25e5fedf00f4
+		summarizeBy: none
+		sourceColumn: Famille
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Repartition'
+		dataType: string
+		lineageTag: 3f4ad260-42ba-4a0a-9796-fe708f29bec8
+		summarizeBy: none
+		sourceColumn: % Repartition
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Famille Produit Simplifié'
+		dataType: string
+		lineageTag: ca8a7dc3-ea0a-4a28-975f-f1aba57b4f7e
+		summarizeBy: none
+		sourceColumn: Famille Produit Simplifié
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Commodité Code Simplifié'
+		dataType: string
+		lineageTag: e81a6f72-e34e-4b9e-9c12-dc313c0fab10
+		summarizeBy: none
+		sourceColumn: Commodité Code Simplifié
+
+		annotation SummarizationSetBy = Automatic
+
+	column PPV_Only
+		dataType: string
+		lineageTag: a3578ce5-6489-4f2c-8ed2-131662835180
+		summarizeBy: none
+		sourceColumn: PPV_Only
+
+		annotation SummarizationSetBy = Automatic
+
+	column RepartitionRecoveries
+		dataType: double
+		lineageTag: 081b5619-bd9d-44de-ad94-22f920be5fc5
+		summarizeBy: sum
+		sourceColumn: RepartitionRecoveries
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Stade Composant'
+		dataType: string
+		lineageTag: f414c0f0-b78d-4ef3-adc2-2ce30aa17266
+		summarizeBy: none
+		sourceColumn: Stade Composant
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimMaterial-33e79298-5920-4eeb-b530-307892bf772c = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+				    #"26fb9b29-c6ec-4494-8944-42d6ef4c8d0e" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="26fb9b29-c6ec-4494-8944-42d6ef4c8d0e"]}[Data],
+				    DimMaterial_ = #"26fb9b29-c6ec-4494-8944-42d6ef4c8d0e"{[entity="DimMaterial",version=""]}[Data]
+				in
+				    DimMaterial_
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

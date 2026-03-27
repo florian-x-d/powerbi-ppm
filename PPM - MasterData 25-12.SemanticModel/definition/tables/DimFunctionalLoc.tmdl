@@ -1,0 +1,66 @@
+table DimFunctionalLoc
+	lineageTag: 4b5c88f6-a669-43f6-acef-9946ba3035f1
+
+	column 'Cost Center'
+		dataType: string
+		lineageTag: a894b149-52a6-42a8-b044-55fe1e1cc424
+		summarizeBy: none
+		sourceColumn: Cost Center
+
+		annotation SummarizationSetBy = Automatic
+
+	column VS
+		dataType: string
+		lineageTag: ee40700a-a0e8-4df0-af4f-3176ae5b4c54
+		summarizeBy: none
+		sourceColumn: VS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Functional Location'
+		dataType: string
+		lineageTag: e340d4f9-4f31-4434-a798-a83e45a716c2
+		summarizeBy: none
+		sourceColumn: Functional Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Functional Location Description'
+		dataType: string
+		lineageTag: 559622b2-1690-4441-b766-f4cd5fa4f3f3
+		summarizeBy: none
+		sourceColumn: Functional Location Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column KeyCC_FL
+		dataType: string
+		lineageTag: c7ac050b-cdbd-4eeb-8bb7-f539476c7c3c
+		summarizeBy: none
+		sourceColumn: KeyCC_FL
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROCESS
+		dataType: string
+		lineageTag: 58e6139f-55b2-480d-ada7-68f23718d5bf
+		summarizeBy: none
+		sourceColumn: PROCESS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimFunctionalLoc = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+				    #"060b2cc6-3ec3-41e9-84b9-5e887869ef3d" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="060b2cc6-3ec3-41e9-84b9-5e887869ef3d"]}[Data],
+				    DimFunctionalLoc_ = #"060b2cc6-3ec3-41e9-84b9-5e887869ef3d"{[entity="DimFunctionalLoc",version=""]}[Data]
+				in
+				    DimFunctionalLoc_
+
+	annotation PBI_ResultType = Table
+

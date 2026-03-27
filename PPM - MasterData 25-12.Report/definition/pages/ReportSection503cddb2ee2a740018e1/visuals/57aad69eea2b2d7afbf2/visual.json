@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "57aad69eea2b2d7afbf2",
+  "position": {
+    "x": 3600,
+    "y": 101.81818181818181,
+    "z": 0,
+    "height": 2758.181818181818,
+    "width": 1720,
+    "tabOrder": 2000
+  },
+  "visualGroup": {
+    "displayName": "GP IMPROVE",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

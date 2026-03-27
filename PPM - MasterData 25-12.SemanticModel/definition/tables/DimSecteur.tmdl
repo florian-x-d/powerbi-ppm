@@ -1,0 +1,117 @@
+table DimSecteur
+	lineageTag: ec2e3ab3-1b13-4bd4-9f1f-ae4f933d8a4d
+
+	column VS
+		dataType: string
+		lineageTag: 96b7f8e7-901e-4fd3-b038-f801f8dee5cf
+		summarizeBy: none
+		sourceColumn: VS
+
+		annotation SummarizationSetBy = Automatic
+
+	column Process
+		dataType: string
+		lineageTag: 3ceb1d00-568a-4cea-bbb8-c5bb18d140f7
+		summarizeBy: none
+		sourceColumn: Process
+
+		annotation SummarizationSetBy = Automatic
+
+	column KeyLieuProd
+		dataType: string
+		isKey
+		keepUniqueRows
+		lineageTag: 323949f8-fc9e-4943-a31a-8f479b5c0b13
+		summarizeBy: none
+		sourceColumn: KeyLieuProd
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categorie1
+		dataType: string
+		lineageTag: 4784df7c-15a6-4bd8-802e-95fc2ff2c44c
+		summarizeBy: none
+		sourceColumn: Categorie1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prioritaire
+		dataType: string
+		lineageTag: 77fd8262-4a31-49f7-9a7c-464e1dc83935
+		summarizeBy: none
+		sourceColumn: Prioritaire
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Work center'
+		dataType: string
+		lineageTag: b6585e79-39aa-4063-a732-0a3e0f53b404
+		summarizeBy: none
+		sourceColumn: Work center
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Work Center Category'
+		dataType: string
+		lineageTag: 71813951-c2f0-4cd2-ba25-2ceb4cf76d50
+		summarizeBy: none
+		sourceColumn: Work Center Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Person responsible for the work center'
+		dataType: string
+		lineageTag: 1507be31-e8ee-46f7-bbcc-97778339c105
+		summarizeBy: none
+		sourceColumn: Person responsible for the work center
+
+		annotation SummarizationSetBy = Automatic
+
+	column fortn
+		dataType: string
+		lineageTag: b076a276-ca78-4256-96a2-89a3b8970b7e
+		summarizeBy: none
+		sourceColumn: fortn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Production Supply Area'
+		dataType: string
+		lineageTag: 29328d63-d7fa-4ca5-bede-a39e835a2027
+		summarizeBy: none
+		sourceColumn: Production Supply Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Id
+		dataType: string
+		lineageTag: e02166b3-9c25-4138-9d97-9b6a3ef159e9
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordre.1'
+		dataType: int64
+		formatString: 0
+		lineageTag: a04e8a76-0683-4690-848f-050b226e61c0
+		summarizeBy: none
+		sourceColumn: Ordre.1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSecteur-e8324285-9867-4881-8b21-838b55d22ba2 = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+				    #"e6084c0d-09dd-4223-80f6-f586e0fb6a48" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="e6084c0d-09dd-4223-80f6-f586e0fb6a48"]}[Data],
+				    DimSecteur_ = #"e6084c0d-09dd-4223-80f6-f586e0fb6a48"{[entity="DimSecteur",version=""]}[Data]
+				in
+				    DimSecteur_
+
+	annotation PBI_ResultType = Table
+

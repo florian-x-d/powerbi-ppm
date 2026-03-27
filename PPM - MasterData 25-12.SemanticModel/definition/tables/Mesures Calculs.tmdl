@@ -1,0 +1,968 @@
+table 'Mesures Calculs'
+	lineageTag: 16d2b1a6-d8f1-4e9d-8cb0-2638c95a35ea
+
+	measure PredictedOverdue = //CALCULATE([Required],filter(ALL(DimCalendar),DimCalendar[Date]<=MAX(DimCalendar[Date])))-CALCULATE([Completed],filter(ALL(DimCalendar),DimCalendar[Date]<=MAX(DimCalendar[Date])))
+		formatString: 0
+		lineageTag: 4c8910a5-9478-4a37-ab40-7e909b59a9e7
+
+		changedProperty = IsHidden
+
+	measure LeadTime = AVERAGE ( 'Fact'[OpenDays])
+		displayFolder: Lead Time
+		lineageTag: 4f041a37-68dc-46db-ad1c-54c4931f240e
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Number of Repeat Deviation Closed in Reporting Period' = CALCULATE([Number of Deviations Closed in Reporting Period], 'Fact'[VQMS_Repeat] = TRUE)
+		formatString: 0
+		displayFolder: Quality Notification
+		lineageTag: b1de2ae5-0299-49c4-a9d2-f8df73195617
+
+		changedProperty = IsHidden
+
+	measure '# DE Closed Repeat Target' = Calculate(SUM ( 'Fact'[TargetColumn1] ),'Fact'[MetricName]="# DE Closed",'Fact'[VQMS_Repeat] )
+		displayFolder: Quality Notification
+		lineageTag: 3e16fdc3-5cde-4ebf-a89b-a09d34504cc9
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Number of Deviations Raised In Reporting Period' = CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id]) ,'Fact'[Type] ="Deviation & Lab Investigation", 'Fact'[IRD]="1", ALL( 'DimMetrics' ),'DimMetrics'[MetricName] = "# VQMS Action/Event Created" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Due" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Close"  , CROSSFILTER(DimCalendar[Date],'Fact'[Date],None), USERELATIONSHIP(DimCalendar[Date],'Fact'[CreationDate]))
+		displayFolder: Quality Notification
+		lineageTag: 7737a33c-87da-4b79-9550-5956389cd65a
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Deviation Rate' = Divide([Number of Deviations Raised In Reporting Period],[Number of Batches Released In Reporting Period],blank())
+		displayFolder: Quality Notification
+		lineageTag: 33d59c4d-8cbe-4a36-bfcc-1ce459cd0fed
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Number of Batches Released In Reporting Period' = Calculate(DISTINCTCOUNT('Fact'[Id]),All('DimMetrics'),'DimMetrics'[MetricName]="# Batch Release")
+		lineageTag: 9ab7b8d9-9c90-48b7-ae2a-5e4ac7f37b60
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Repeat Deviation Rate' = Divide([Number of Repeat Deviation Closed in Reporting Period],[Number of Deviations Closed in Reporting Period],blank())
+		displayFolder: Quality Notification
+		lineageTag: cdee050d-c80e-49a4-9078-f227689e3b0d
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Number of Deviations Closed in Reporting Period' = CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id]) , ALL( 'DimMetrics' ),'DimMetrics'[MetricName] = "# VQMS Action/Event Close", 'Fact'[Type] ="Deviation & Lab Investigation")
+		displayFolder: Quality Notification
+		lineageTag: 8dcc5999-d55c-4e5b-b7be-80f43e6bbc05
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# 3Z ZAP Closed SIF Actual' = Calculate(SUM ( 'Fact'[ActualColumn1] ),'Fact'[Categorie1]="SIF")
+		formatString: 0
+		displayFolder: 3z
+		lineageTag: 818460c9-63d9-4f8a-b37b-b2e5194d220d
+
+		changedProperty = IsHidden
+
+	measure '# 3Z ZAP Closed SIF Target' = ```
+			
+			VAR _StartOfYear =  STARTOFYEAR(DimCalendar[Date])  
+			Var ObjZAP =  CALCULATE(SUMX(VALUES(DimHierarchie[Nom]), CALCULATE(SUM('Fact'[TargetColumn1]),ALL(DimHierarchie),ALL(DimCalendar),DimCalendar[Date]=_StartOfYear,'Fact'[TargetName]="# 3Z ZAP Closed")*YEARFRAC(_StartOfYear,Max(DimCalendar[Date])+1,1)), OR( DimHierarchie[GPS.3Z]="Oui",DimHierarchie[GPS.3Z]="Incl") , DimHierarchie[Localisation] = "Site" ,DimHierarchie[EmployeeType] = "Regular" ,DimHierarchie[WorkerStatus] ="Active" , CROSSFILTER(DimMudID[MudId],'Fact'[MudID],OneWay  ) )
+			Var ObjZAPSIF =    CALCULATE( DIVIDE (
+			                    SUM ( 'Fact'[TargetColumn1] ),
+			                    SUM ( 'Fact'[TargetColumn2] ),
+			                    BLANK()),ALL(DimHierarchie) , 'Fact'[TargetName]="% 3Z ZAP Closed SIF")  
+			    return ObjZAP * ObjZAPSIF
+			```
+		displayFolder: 3z
+		lineageTag: b7334c28-215f-4a5b-b956-64daca6d4e0e
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MLT Target' =
+			SUMX (
+			    SUMMARIZE (
+			        FILTER ( 'Fact', 'Fact'[MetricName] = "MLT" ),
+			        'Fact'[Categorie1],
+			        "MLT", MEDIAN ( 'Fact'[TargetColumn1] )
+			    ),
+			    [MLT]
+			)
+		displayFolder: Lead Time
+		lineageTag: 03f672a0-8053-452f-9c73-74dbbbfa9c1d
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MLT Actual' = ```
+			
+			SUMX( 
+			    SUMMARIZE (
+			        Filter('Fact','Fact'[MetricName]="MLT"),
+			        
+			       'Fact'[Categorie1],
+			        "MLT", MEDIAN(  'Fact'[ActualColumn1] )
+			    ),
+			    [MLT]
+			)
+			```
+		displayFolder: Lead Time
+		lineageTag: 2e735cb0-d8d5-4fb1-bac2-db81ed7863f9
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'LeadTime PY' = CALCULATE([LeadTime],PREVIOUSYEAR(DimCalendar[Date]))
+		displayFolder: Lead Time
+		lineageTag: 1c3222b0-8400-4f29-a3b0-03fd44dc6fc5
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Trend Open' = ```
+			var _selecteddate =Max(DimCalendar[Date]) 
+			VAR vSelectedMetricName =     SELECTEDVALUE(DimMetrics[MetricName]) 
+			return  
+			IF(vSelectedMetricName = "# VQMS Action/Event Created",
+			
+			CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id]),All(DimCalendar[Date]),'Fact'[CreationDate]<= _selecteddate && ('Fact'[CompletionDate]>= _selecteddate || ISBLANK('Fact'[CompletionDate])), CROSSFILTER ( DimCalendar[Date], 'Fact'[Date], NONE ),All(DimMetrics),
+			   (  'DimMetrics'[MetricName] = "# VQMS Action/Event Created" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Due" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Close")),
+			
+			IF(vSelectedMetricName = "# MERP Notification Created",
+			
+			CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id]),All(DimCalendar[Date]),'Fact'[CreationDate]<= _selecteddate && ('Fact'[CompletionDate]>= _selecteddate || ISBLANK('Fact'[CompletionDate])), CROSSFILTER ( DimCalendar[Date], 'Fact'[Date], NONE ),All(DimMetrics),
+			   (  'DimMetrics'[MetricName] = "# MERP Notification Created" ||'DimMetrics'[MetricName] = "# MERP Notification Due" ||'DimMetrics'[MetricName] = "# MERP Notification Close")),
+			
+			
+			
+			   IF (vSelectedMetricName =  "# VQMS Action/Event Created EE",
+			
+			CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id]),All(DimCalendar[Date]),'Fact'[ExpandInvestigationDate]<= _selecteddate && ('Fact'[CompletionDate]>= _selecteddate || ISBLANK('Fact'[CompletionDate])), CROSSFILTER ( DimCalendar[Date], 'Fact'[Date], NONE ),All(DimMetrics),
+			   (  'DimMetrics'[MetricName] = "# VQMS Action/Event Created" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Due" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Close")),
+			   CALCULATE(Sum('Fact'[ActualColumn1]),All(DimCalendar[Date]),'Fact'[CreationDate]<= _selecteddate && ('Fact'[CompletionDate]>= _selecteddate || ISBLANK('Fact'[CompletionDate])), CROSSFILTER ( DimCalendar[Date], 'Fact'[Date], NONE ))
+			)))
+			```
+		displayFolder: Trend
+		lineageTag: b326fcb2-cd50-49da-9d35-1a2d540e1362
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Trend Overdue' = ```
+			var _selecteddate =Max(DimCalendar[Date])
+			 
+			
+			VAR vSelectedMetricName =     SELECTEDVALUE(DimMetrics[MetricName]) 
+			 
+			 var _ret =  CALCULATE(Sum('Fact'[ActualColumn1]),All(DimCalendar[Date]),'Fact'[CreationDate]<= _selecteddate && ('Fact'[CompletionDate]>= _selecteddate || ISBLANK('Fact'[CompletionDate])) && ('Fact'[DueDate]+1)<_selecteddate, CROSSFILTER ( DimCalendar[Date], 'Fact'[Date], NONE )) 
+			 
+			 Var _retF = 
+			IF(vSelectedMetricName = "# VQMS Action/Event Created",
+			
+			 CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id]),All(DimCalendar[Date]),'Fact'[CreationDate]<= _selecteddate && ('Fact'[CompletionDate]>= _selecteddate || ISBLANK('Fact'[CompletionDate])) && ('Fact'[DueDate]+1)<_selecteddate, CROSSFILTER ( DimCalendar[Date], 'Fact'[Date], NONE ),All(DimMetrics),
+			   (  'DimMetrics'[MetricName] = "# VQMS Action/Event Created" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Due" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Close")) ,
+			IF(vSelectedMetricName = "# MERP Notification Created",
+			
+			 CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id]),All(DimCalendar[Date]),'Fact'[CreationDate]<= _selecteddate && ('Fact'[CompletionDate]>= _selecteddate || ISBLANK('Fact'[CompletionDate])) && ('Fact'[DueDate]+1)<_selecteddate, CROSSFILTER ( DimCalendar[Date], 'Fact'[Date], NONE ),All(DimMetrics),
+			   (  'DimMetrics'[MetricName] = "# MERP Notification Created" ||'DimMetrics'[MetricName] = "# MERP Notification Due" ||'DimMetrics'[MetricName] = "# MERP Notification Close")) ,
+			
+			   IF (vSelectedMetricName =  "# VQMS Action/Event Created EE",
+			CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id]),All(DimCalendar[Date]),'Fact'[ExpandInvestigationDate]<= _selecteddate && ('Fact'[CompletionDate]>= _selecteddate || ISBLANK('Fact'[CompletionDate])) && ('Fact'[DueDate]+1)<_selecteddate, CROSSFILTER ( DimCalendar[Date], 'Fact'[Date], NONE ),All(DimMetrics),
+			   (  'DimMetrics'[MetricName] = "# VQMS Action/Event Created" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Due" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Close")) ,
+			   _ret
+			)))
+			
+			
+			
+			
+			
+			 
+			 return if(ISBLANK(_retF),0,_retF)
+			```
+		displayFolder: Trend
+		lineageTag: 6c691a77-34fd-44e0-9d88-eba12438a0f7
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '%On Time Critical WO' =
+			/*var _woCompletedOnTime = CALCULATE(Sum('Fact'[ActualColumn1]), All(DimMetrics[MetricName]),DimMetrics[MetricName]="# WO Due",'Fact'[Open/Close]="Close",'Fact'[OnTime / Overdue]="OnTime",LEN( 'Fact'[MERP_ReferenceNumber]) >1,'Fact'[IRD]="1" )
+			var _woDue = CALCULATE(Sum('Fact'[ActualColumn1]), All(DimMetrics[MetricName]),DimMetrics[MetricName]="# WO Due",LEN( 'Fact'[MERP_ReferenceNumber]) >1,'Fact'[IRD]="1" )*/
+			 DIVIDE([# Critical WO Completed OnTime] , [# Critical WO Due],1)
+		lineageTag: c266a188-4018-4f0e-bcf8-b2ff2dcde75a
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '%Critical Calibration and Inspection Success Rate' = DIVIDE([# Critical Calibration and Inspection Success],[# Critical Calibration and Inspection Completed],1)
+		formatString: 0
+		lineageTag: 429056ba-c7b0-4640-8ae4-d0561eb6792d
+
+		changedProperty = IsHidden
+
+	measure '# Critical WO Due' = CALCULATE(Sum('Fact'[ActualColumn1]), All(DimMetrics[MetricName]),DimMetrics[MetricName]="# WO Due",LEN( 'Fact'[MERP_ReferenceNumber]) >1,'Fact'[IRD]="1" )
+		lineageTag: f7387175-1593-4dcf-b2e5-38771c2915f1
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Critical WO Completed OnTime' = CALCULATE([# Critical WO Due],'Fact'[Open/Close]="Close",'Fact'[OnTime / Overdue]="OnTime")
+		lineageTag: 0a586af7-ef67-4564-8faa-ef735fb08016
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Critical Calibration and Inspection Completed' = CALCULATE(SUM('Fact'[ActualColumn1]),ALL(DimMetrics[MetricName]),DimMetrics[MetricName]="# WO Closed" ,'Fact'[IRD] = "1" , 'Fact'[Categorie1] = "ZM03" || 'Fact'[Categorie1] = "ZM04")
+		lineageTag: 54c1cb52-1434-4456-8308-cc91bd7fe343
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Critical Calibration and Inspection Success' = [# Critical Calibration and Inspection Completed]-CALCULATE([# Critical Calibration and Inspection Completed],'Fact'[MERP_WO_Calibration_Status]="F")
+		lineageTag: 2e6b5ddd-d837-4ed6-9b65-98db33d42bc4
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Trend Overdue until Now' = if (MAX(DimCalendar[Date])<=now(), [Trend Overdue],blank())
+		displayFolder: Trend
+		lineageTag: 2f053ca5-f482-4b7e-a8a8-7a5fcf0d3ce4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pertes_Qte N-1' = SUMX('Fact', IF('Fact'[New Code] = "X", BLANK(), 'Fact'[QteEquivalent] * 'Fact'[ActualColumn3PY] * -1))
+		displayFolder: Pertes
+		lineageTag: e95a48cb-1c8e-40dc-832d-d60ee0cb9310
+
+	measure 'Pertes_Qte N vs N-1' = SUMX('Fact',IF('Fact'[New Code] = "X",BLANK(),SUM( 'Fact'[QtePerteAbsolue] )- SUMX( 'Fact', 'Fact'[QteEquivalent] * 'Fact'[ActualColumn3PY] ) * -1))
+		displayFolder: Pertes
+		lineageTag: d146a15a-fb64-4c57-938e-23f551a07344
+
+	measure 'Pertes_€ N-1' =
+			SUMX(
+			                    'Fact',
+			                    IF(
+			                        'Fact'[New Code] = "X",
+			                        BLANK(),
+			                        'Fact'[ActualColumn2] * 'Fact'[ActualColumn3PY]
+			                    )
+			                )
+		displayFolder: Pertes
+		lineageTag: 578cc921-fc5a-4179-81f5-bbf6a4690a9c
+
+	measure 'Pertes_€ N vs N-1' =
+			SUMX (
+			    'Fact',
+			    IF (
+			        'Fact'[New Code] = "X",
+			        BLANK (),
+			        'Fact'[ActualColumn1] - 'Fact'[ActualColumn2] * 'Fact'[ActualColumn3PY]
+			    )
+			)
+		displayFolder: Pertes
+		lineageTag: 8d5ef7a3-4163-4a29-8512-677bcb704bd4
+
+	measure '# DE Created Repeat' = ```
+			CALCULATE (
+			    SUM ( 'Fact'[ActualColumn1] ),
+			    ALL ( 'DimMetrics' ),
+			    'DimMetrics'[MetricName] = "# DE Created",
+			    'Fact'[VQMS_Repeat] 
+			)
+			```
+		formatString: 0
+		displayFolder: Quality Notification
+		lineageTag: 6efcab5f-cee3-4001-93d2-0eedd0ab6ee6
+
+	measure '# 3Z ZAP Closed HiPO' = ```
+			CALCULATE (
+			    SUM ( 'Fact'[ActualColumn1] ),
+			    ALL ( 'DimMetrics' ),
+			    'DimMetrics'[MetricName] = "# 3Z ZAP Closed",
+			    'Fact'[Categorie2] = "HiPO"
+			) 
+			```
+		displayFolder: 3z
+		lineageTag: 294bfd8b-d777-4f45-9388-09ee9563bdf4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '3Z ZAP Closed Tiers 3' =
+			CALCULATE (
+			    SUM ( 'Fact'[ActualColumn1] ),
+			    ALL ( 'DimMetrics' ),
+			    'DimMetrics'[MetricName] = "# 3Z ZAP Closed",
+			    'Fact'[3Z_Tier] = "Tier 3"
+			)
+		displayFolder: 3z
+		lineageTag: 5c8721a3-f21e-4f28-891a-c130d002aeef
+
+	measure '# 3Z ZAP Created Tiers 3' = ```
+			CALCULATE (
+			    SUM ( 'Fact'[ActualColumn1] ),
+			    ALL ( 'DimMetrics' ),
+			    'DimMetrics'[MetricName] = "# 3Z ZAP Created",
+			    'Fact'[3Z_Tier] = "Tier 3"
+			)  
+			```
+		displayFolder: 3z
+		lineageTag: dcece9ac-a66d-41c8-b944-049ce21cf0cf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# 3Z ZAP Created HiPO' = ```
+			CALCULATE (
+			    SUM ( 'Fact'[ActualColumn1] ),
+			    ALL ( 'DimMetrics' ),
+			    'DimMetrics'[MetricName] = "# 3Z ZAP Created",
+			    'Fact'[Categorie2] = "HiPO"
+			) 
+			```
+		formatString: 0
+		displayFolder: 3z
+		lineageTag: f26bc4d3-f974-4fcf-85b4-ddcd9f31df6b
+
+	measure '# 3Z ZAP Created SIF' =
+			CALCULATE (
+			    SUM ( 'Fact'[ActualColumn1] ),
+			    ALL ( 'DimMetrics' ),
+			    'DimMetrics'[MetricName] = "# 3Z ZAP Created",
+			    'Fact'[Categorie1] = "SIF"
+			)
+		displayFolder: 3z
+		lineageTag: a1064b54-4a72-4b00-a1a8-d81489c332d2
+
+	measure '% 3Z ZAP Closed SIF' =
+			
+			DIVIDE (
+			    [# 3Z ZAP Closed SIF Actual],
+			    CALCULATE (
+			        SUM ( 'Fact'[ActualColumn1] ),
+			        ALL ( 'DimMetrics' ),
+			        'DimMetrics'[MetricName] = "# 3Z ZAP Closed"
+			    ),
+			    1
+			)
+		displayFolder: 3z
+		lineageTag: cb63cbf7-8d1e-44cc-8e94-ca64d2a15b6a
+
+	measure '% CA closed OnTime' = ```
+			
+			 var nbClosed = CALCULATE (
+			        SUM ( 'Fact'[ActualColumn1] ),
+			        ALL ( 'DimMetrics' ),
+			        'DimMetrics'[MetricName] = "# CA Closed",
+			        'Fact'[IRD] = "1"
+			    )
+			 return
+			                    IF(ISBLANK(nbClosed) ||nbClosed = 0,1,
+			
+			DIVIDE (
+			    CALCULATE (
+			        SUM ( 'Fact'[ActualColumn1] ),
+			        ALL ( 'DimMetrics' ),
+			        'DimMetrics'[MetricName] = "# CA Closed",
+			        'Fact'[OnTime / Overdue] = "Ontime",
+			        'Fact'[IRD] = "1"
+			    ),
+			    CALCULATE (
+			        SUM ( 'Fact'[ActualColumn1] ),
+			        ALL ( 'DimMetrics' ),
+			        'DimMetrics'[MetricName] = "# CA Closed",
+			        'Fact'[IRD] = "1"
+			    ),
+			    1
+			) )
+			```
+		displayFolder: Quality Notification
+		lineageTag: dea20462-2bc8-43ce-bd84-2431965c54cf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% DE closed OnTime' = ```
+			var nbClosed = CALCULATE(
+			                        SUM( 'Fact'[ActualColumn1] ),
+			                        ALL( 'DimMetrics' ),
+			                        'DimMetrics'[MetricName] = "# DE Closed",
+			                        'Fact'[IRD] = "1"
+			                    ) return
+			                    IF(ISBLANK(nbClosed) ||nbClosed = 0,1,
+			                     
+			                     DIVIDE(
+			                    CALCULATE(
+			                        SUM( 'Fact'[ActualColumn1] ),
+			                        ALL( 'DimMetrics' ),
+			                        'DimMetrics'[MetricName] = "# DE Closed",
+			                        'Fact'[OnTime / Overdue] = "Ontime",
+			                        'Fact'[IRD] = "1"
+			                    ),
+			                    CALCULATE(
+			                        SUM( 'Fact'[ActualColumn1] ),
+			                        ALL( 'DimMetrics' ),
+			                        'DimMetrics'[MetricName] = "# DE Closed",
+			                        'Fact'[IRD] = "1"
+			                    ),
+			                    1
+			                ) )
+			```
+		displayFolder: Quality Notification
+		lineageTag: 55ff2746-b87b-4e64-b893-35e7aec452ea
+
+		annotation Definition = Test definition mesure
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% MC closed OnTime' = ```
+			
+			 var nbClosed = CALCULATE (
+			        SUM ( 'Fact'[ActualColumn1] ),
+			        ALL ( 'DimMetrics' ),
+			        'DimMetrics'[MetricName] = "# MC Closed",
+			        'Fact'[IRD] = "1"
+			    )
+			 return
+			                    IF(ISBLANK(nbClosed) ||nbClosed = 0,1,
+			 
+			 DIVIDE (
+			    CALCULATE (
+			        SUM ( 'Fact'[ActualColumn1] ),
+			        ALL ( 'DimMetrics' ),
+			        'DimMetrics'[MetricName] = "# MC Closed",
+			        'Fact'[OnTime / Overdue] = "Ontime",
+			        'Fact'[IRD] = "1"
+			    ),
+			    CALCULATE (
+			        SUM ( 'Fact'[ActualColumn1] ),
+			        ALL ( 'DimMetrics' ),
+			        'DimMetrics'[MetricName] = "# MC Closed",
+			        'Fact'[IRD] = "1"
+			    ),
+			    1
+			) 
+			
+			)
+			    
+			
+			```
+		displayFolder: Quality Notification
+		lineageTag: 01c318ba-9345-4b32-a3e6-a4981b4100b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Volume Avance / Retard' = ```
+			CALCULATE(
+			                    SUM( 'Fact'[ActualColumn1] ) -  SUM( 'Fact'[TargetColumn1] ),
+			                    ALL( 'DimMetrics' ),
+			                   'DimMetrics'[MetricName] = "Total Volumes"
+			                ) 
+			                 +
+			 CALCULATE(
+			                    SUM( 'Fact'[ActualColumn1] ) - SUM( 'Fact'[TargetColumn1] ),
+			                    ALL( 'DimMetrics' ),All('Fact'[ID_PPM]),
+			                    'DimMetrics'[MetricName] = "PPM_Volumes",USERELATIONSHIP(Fact[KeyLieuProd],DimSecteur[KeyLieuProd])
+			                )                  
+			                 +
+			                 0
+			```
+		lineageTag: 7ac1dd15-da5b-4420-add4-40dfd77b3d9a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Gemba' =
+			IF (
+			    HASONEVALUE ( DimHierarchie[Nom] ),
+			    SUM ( 'Fact'[ActualColumn1] ) ,
+			    SUM ( 'Fact'[ActualColumn1] )
+			)
+		lineageTag: 0b65204c-c9ba-4e1a-a122-013098b43ad6
+
+	measure '% Batch Late' =
+			DIVIDE (
+			    CALCULATE (
+			        SUM ( 'Fact'[ActualColumn1] ),
+			        ALL ( 'DimMetrics' ),
+			        'DimMetrics'[MetricName] = "BatchTracker-InProcess",
+			        'Fact'[Categorie2] = "Late"
+			    ),
+			    CALCULATE (
+			        SUM ( 'Fact'[ActualColumn1] ),
+			        ALL ( 'DimMetrics' ),
+			        'DimMetrics'[MetricName] = "BatchTracker-InProcess",
+			        'Fact'[Categorie2] = "InProcess"
+			    ),
+			    0
+			)
+		lineageTag: f51063dd-9873-4864-8c95-8ee044614cfb
+
+	measure '# 3Z Idea Closed' =
+			CALCULATE (
+			    SUM ( 'Fact'[ActualColumn1] ),
+			    ALL ( DimMetrics[MetricName] ),
+			    DimMetrics[MetricName] = "# 3Z ZAP Closed"
+			        || DimMetrics[MetricName] = "# 3Z ZIP Closed"
+			        || DimMetrics[MetricName] = "# 3Z ZWP Closed"
+			)
+		displayFolder: 3z
+		lineageTag: 20faebd5-422e-477a-9168-6fe0ca280534
+
+	measure 'Trend Open >= 30J' = ```
+			var _selecteddate =Max(DimCalendar[Date]) 
+			return  
+			CALCULATE(Sum('Fact'[ActualColumn1]),All(DimCalendar[Date]),('Fact'[CreationDate]+30) <= _selecteddate && ('Fact'[CompletionDate]>= _selecteddate || ISBLANK('Fact'[CompletionDate])), CROSSFILTER ( DimCalendar[Date], 'Fact'[Date], NONE ))
+			```
+		formatString: 0
+		displayFolder: Trend
+		lineageTag: e12ebe1f-3e5e-44a7-ab42-4e281f026fcb
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Trend Open >= 90J' = ```
+			var _selecteddate =Max(DimCalendar[Date]) 
+			return  
+			CALCULATE(Sum('Fact'[ActualColumn1]),All(DimCalendar),('Fact'[CreationDate]+90)<= _selecteddate && ('Fact'[CompletionDate]>= _selecteddate || ISBLANK('Fact'[CompletionDate])), CROSSFILTER ( DimCalendar[Date], 'Fact'[Date], NONE ))
+			```
+		formatString: 0
+		displayFolder: Trend
+		lineageTag: 77ae12e4-fad2-41a5-91be-3928196f2814
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Trend Open >= 180J' = ```
+			var _selecteddate =Max(DimCalendar[Date]) 
+			return  
+			CALCULATE(Sum('Fact'[ActualColumn1]),All(DimCalendar[Date]),('Fact'[CreationDate]+180)<= _selecteddate && ('Fact'[CompletionDate]>= _selecteddate || ISBLANK('Fact'[CompletionDate])), CROSSFILTER ( DimCalendar[Date], 'Fact'[Date], NONE ))
+			```
+		formatString: 0
+		displayFolder: Trend
+		lineageTag: d798f835-a8cd-47e0-9704-136f089db4ed
+
+		changedProperty = FormatString
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure '# 3Z ZAP Open Overdue' =
+			CALCULATE(sum('Fact'[ActualColumn1]), ALL ( 'DimMetrics' ),
+			    'DimMetrics'[MetricName] = "# 3Z ZAP Created",'Fact'[Open/Close]="Open",'Fact'[OnTime / Overdue]="Overdue")
+		lineageTag: 000412fe-85bf-492a-8007-1d2be3cec4a6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Batch Lift Ontime Actual' = ```
+			
+			var _BatchLiftOntime = CALCULATE(SUM('Fact'[ActualColumn1]),'Fact'[Open/Close]="Close")
+			var _BatchLift = CALCULATE(SUM('Fact'[ActualColumn2]),'Fact'[Open/Close]="Close")
+			
+			/*return Divide(_BatchLiftOntime;_BatchLift;1)*/
+			return if(_BatchLift=0 ,BLANK(),Divide(_BatchLiftOntime,_BatchLift,BLANK()))
+			
+			 
+			```
+		displayFolder: LIFT
+		lineageTag: 28642025-a195-47b0-a3ea-0ee45a353a2b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Batch Lift Due' = ```
+			/*var cal = CALCULATE(DistinctCount('Fact'[Id]), CROSSFILTER(DimCalendar[Date],'Fact'[Date],None), 'Fact'[DueDate]=SELECTEDVALUE(DimCalendar[Date])) return if(SELECTEDVALUE(DimCalendar[Date])<> BLANK(),cal,cal)*/
+			var cal = CALCULATE(sum('Fact'[ActualColumn2]), CROSSFILTER(DimCalendar[Date],'Fact'[Date],none), USERELATIONSHIP(DimCalendar[Date],'Fact'[DueDate]))  return cal //if(SELECTEDVALUE(DimCalendar[Date])<> BLANK(),cal,cal)
+			
+			
+			```
+		displayFolder: LIFT
+		lineageTag: 4f9729fd-daf1-465c-aba5-d1112da17f36
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Batch Lift Closed' = ```
+			var cal = CALCULATE(sum('Fact'[ActualColumn2]), 'Fact'[Open/Close] = "Close")  return if(HASONEVALUE(DimCalendar[Date]),cal,cal)
+			
+			
+			```
+		formatString: 0
+		displayFolder: LIFT
+		lineageTag: c55452c7-c790-48c2-b6d6-93174fd6f99c
+
+	measure '# 3Z Idea Closed Distinct' =
+			CALCULATE (
+			    DISTINCTCOUNT(  'Fact'[Id] ),
+			    ALL ( DimMetrics[MetricName] ),
+			    DimMetrics[MetricName] = "# 3Z ZAP Closed Distinct"
+			        || DimMetrics[MetricName] = "# 3Z ZIP Closed Distinct"
+			        || DimMetrics[MetricName] = "# 3Z ZWP Closed Distinct")
+		formatString: 0
+		lineageTag: 0edf100d-62e0-4e76-8064-acf0023c0708
+
+	measure CntAction = CALCULATE(DISTINCTCOUNTNOBLANK(Fact[Id]),not ISBLANK(Fact[PPM_Action]),Fact[PPM_Action]<>"")
+		formatString: 0
+		lineageTag: 6ab2ae6a-d438-4d84-9806-8cf743375e87
+
+	measure CntActionOverdue = CALCULATE(DISTINCTCOUNTNOBLANK(Fact[Id]),not ISBLANK(Fact[PPM_Action]),Fact[PPM_Action]<>"",Fact[PPM_OntimeOverdue]="Overdue" )
+		formatString: 0
+		lineageTag: ee4407f5-bede-4119-acef-638d803c73ea
+
+	measure '% LI closed OnTime' = ```
+			
+			 var OT =           CALCULATE(
+			                        SUM( 'Fact'[ActualColumn1] ),
+			                        ALL( 'DimMetrics' ),
+			                        'DimMetrics'[MetricName] = "# LI Closed",
+			                        'Fact'[OnTime / Overdue] = "Ontime"
+			                        
+			                    )
+			 var AllLi =           CALCULATE(
+			                        SUM( 'Fact'[ActualColumn1] ),
+			                        ALL( 'DimMetrics' ),
+			                        'DimMetrics'[MetricName] = "# LI Closed"
+			                        
+			                    )              
+			 return if(ISBLANK(AllLi),1, DIVIDE(OT        ,AllLi             ,                    1                ) )
+			```
+		lineageTag: d50bd2c4-cf4a-4ce7-b2c6-e422295579ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Trend Overdue 2' = var _selecteddate =Max(DimCalendar[Date]) var _ret =  CALCULATE(Sum('Fact'[ActualColumn2]),All(DimCalendar[Date]),'Fact'[CreationDate]<= _selecteddate && ('Fact'[CompletionDate]>= _selecteddate || ISBLANK('Fact'[CompletionDate])) && ('Fact'[DueDate]+1)<_selecteddate, CROSSFILTER ( DimCalendar[Date], 'Fact'[Date], NONE )) return if(ISBLANK(_ret),0,_ret)
+		lineageTag: 136cf026-a987-4e0d-bc25-07c534a97eb0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# of Potential SIF Events' = CALCULATE(Sum('Fact'[ActualColumn1]),'Fact'[Categorie3] = "PSIF")
+		lineageTag: 1d9df28f-2d7e-41b8-a273-c14de08740ea
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# of Proactive Potential' = CALCULATE(Sum('Fact'[ActualColumn1]),'Fact'[Categorie3] = "PSIF" , 'Fact'[Reference]="Proactive")
+		lineageTag: 144fa1f5-161f-42b4-b2b7-7be7cdeb7d97
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ImageGPS = "data:image/png;base64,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"
+		lineageTag: 155627ad-c8c1-48de-889d-86e3449c6c9d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Affichage_ScorePPM_New =
+			
+			var _5S =  ROUND( CALCULATE(Average('Fact'[ActualColumn1]),'Fact'[Categorie3]="5S",'Fact'[Localisation1] <> "Site"),2)
+			var _SW = ROUND(CALCULATE(Average('Fact'[ActualColumn1]),'Fact'[Categorie3]="SW",'Fact'[Localisation1] <> "Site"),2)
+			var _PPM = ROUND(CALCULATE(Average('Fact'[ActualColumn1]),'Fact'[Categorie3]="PPM",'Fact'[Localisation1] <> "Site"),2)
+			var _PS = ROUND(CALCULATE(Average('Fact'[ActualColumn1]),'Fact'[Categorie3]="PS",'Fact'[Localisation1] <> "Site"),2)
+			var _LSW = ROUND(CALCULATE(Average('Fact'[ActualColumn1]),'Fact'[Categorie3]="LSW",'Fact'[Localisation1] <> "Site"),2)
+			var _CI = ROUND(CALCULATE(Average('Fact'[ActualColumn1]),'Fact'[Categorie3]="CI C&M",'Fact'[Localisation1] <> "Site"),2)
+			var _Mat =  if(COUNTROWS(FILTER('Fact','Fact'[Localisation1] = "Site"))>0, ROUND(CALCULATE( Average('Fact'[ActualColumn1]),'Fact'[Categorie3]="SiteScore" ),2) ,   ROUND(CALCULATE( Average('Fact'[ActualColumn1]),'Fact'[Categorie3]="ZoneScore"),2))
+			var _Zone =  if(COUNTROWS(FILTER('Fact','Fact'[Localisation1] = "Site"))>0, "Site",FIRSTNONBLANK('Fact'[Localisation1],'Fact'[Localisation1]))
+			var _WidthImage = 500
+			
+			
+			RETURN
+			"<?xml version='1.0' encoding='UTF-8' standalone='no' ?>
+			<!DOCTYPE svg PUBLIC '-//W3C//DTD SVG 1.1//EN' 'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'>
+			
+			<svg width='"&_WidthImage&"' height='"&_WidthImage&"'>
+			    <defs>
+			        <filter id='rounded-corners' x='-5%' width='110%' y='0%' height='100%'>
+			            <feFlood flood-color='#FFFFFF'/>
+			            <feGaussianBlur stdDeviation='2'/>
+			            <feComposite operator='over' in='SourceGraphic'/>
+			        </filter>
+			    </defs>
+			    <image xlink:href='"&[ImageGPS]&"'  x='0' y='0' width='100%' height='100%'></image>
+			    <text filter='url(#rounded-corners)' x='50%' y='120' style='font-size:16' text-anchor='middle'>"&_PPM&"</text>
+			    <text filter='url(#rounded-corners)' x='50%' y='230' style='font-size:16' text-anchor='middle'>"&_CI&"</text>
+			    <text filter='url(#rounded-corners)' x='50%' y='310' style='font-size:16' text-anchor='middle'>"&_LSW&"</text>
+			    <text filter='url(#rounded-corners)' x='135' y='320' style='font-size:16' text-anchor='middle'>"&_5S&"</text>
+			    <text filter='url(#rounded-corners)' x='365' y='390' style='font-size:16' text-anchor='middle'>"&_PS&"</text>
+			    <text filter='url(#rounded-corners)' x='50%' y='390' style='font-weight: bold; font-size:24' text-anchor='middle'>"&_Mat&"</text>
+			    <text filter='url(#rounded-corners)' x='135' y='405' style='font-size:16' text-anchor='middle' >"&_SW&"</text>
+			    <text filter='url(#rounded-corners)' x='50%' y='30' style='font-weight: bold; font-size:30' text-anchor='middle' >"&_Zone&"</text>
+			</svg>
+			"
+		lineageTag: 460356fb-7913-4557-a0a1-7584556a413a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Mesure = Len([Affichage_ScorePPM_New])
+		lineageTag: b6424211-2b4a-40be-9d79-5d7b14c704b0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure highlightPS = if(SELECTEDVALUE(Fact[PPM_IsPS])="1","#FBEC5D")
+		lineageTag: a8d7a460-cf0b-49f2-b5b3-045328d0ab2b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Trend Overdue ActualColumn2' = var _selecteddate =Max(DimCalendar[Date]) var _ret =  CALCULATE(Sum('Fact'[ActualColumn2]),All(DimCalendar[Date]),'Fact'[CreationDate]<= _selecteddate && ('Fact'[CompletionDate]>= _selecteddate || ISBLANK('Fact'[CompletionDate])) && ('Fact'[DueDate])<_selecteddate, CROSSFILTER ( DimCalendar[Date], 'Fact'[Date], NONE )) return if(ISBLANK(_ret),0,_ret)
+		displayFolder: Trend
+		lineageTag: 861c7aa0-7276-4804-b470-be1f4dc0c2e6
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure highlightNotCurrent = if(SELECTEDVALUE('Fact'[Current])=FALSE(),"#e8dff5")
+		lineageTag: d3099fef-7cba-4912-a3de-d1a9b9f5e0b8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure highlightOverdue = if(SELECTEDVALUE('Fact'[OnTime / Overdue])="Overdue","#eac4d5")
+		lineageTag: 1d3d1ca7-a99e-467c-9a7d-140f2392844c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Close Ontime' = CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id] ),All(DimMetrics),'Fact'[MetricName]="# VQMS Action/Event Close" || 'Fact'[MetricName]="# Risk Closed" || 'Fact'[MetricName]="# VQD-Peremption Due" || 'Fact'[MetricName]="# WO Closed" || 'Fact'[MetricName]="# WO Review Closed" || 'Fact'[MetricName]="# MERP Notification Close" || 'Fact'[MetricName]="# MERP Task Close"     ,'Fact'[OnTime / Overdue] = "OnTime", 'Fact'[Current])
+		lineageTag: 9c054041-7237-42b1-a605-8c7ba86046f0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Close Overdue' = CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id] ),All(DimMetrics),'Fact'[MetricName]="# VQMS Action/Event Close" || 'Fact'[MetricName]="# Risk Closed" ||'Fact'[MetricName]="# WO Closed" ||'Fact'[MetricName]="# WO Review Closed" || 'Fact'[MetricName]="# VQD-Peremption Closed" || 'Fact'[MetricName]="# MERP Notification Close" || 'Fact'[MetricName]="# MERP Task Close" ,'Fact'[OnTime / Overdue] = "Overdue", 'Fact'[Current])
+		lineageTag: 746e2e3f-f962-4922-8be5-f30f31d2cebf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Compliance Rate' = if(ISBLANK([ComplianceDenominator]) ,1, DIVIDE([ComplianceNumerator]  ,[ComplianceDenominator],BLANK()))
+		lineageTag: c0c31717-941d-46e4-9c12-e9027d9299bd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Close Ontime Projection' = CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id] ),All(DimMetrics),'Fact'[MetricName]="# VQMS Action/Event Prev & Close"||'Fact'[MetricName]="# Risk Prev & Closed" ||'Fact'[MetricName]="# WO Prev & Closed" ||'Fact'[MetricName]="# WO Review Prev & Closed"  || 'Fact'[MetricName]="# VQD-Peremption Prev & Closed" || 'Fact'[MetricName]="# MERP Notification Prev & Close" || 'Fact'[MetricName]="# MERP Task Prev & Close"  ,'Fact'[OnTime / Overdue] = "OnTime", 'Fact'[Current])
+		lineageTag: 81b290a5-7a47-4d7f-ad5f-ed07a388a995
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Close Overdue Projection' = CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id] ),All(DimMetrics),'Fact'[MetricName]="# VQMS Action/Event Prev & Close"||'Fact'[MetricName]="# Risk Prev & Closed"||'Fact'[MetricName]="# WO Prev & Closed"||'Fact'[MetricName]="# WO Review Prev & Closed" || 'Fact'[MetricName]="# VQD-Peremption Prev & Closed" || 'Fact'[MetricName]="# MERP Notification Prev & Close" || 'Fact'[MetricName]="# MERP Task Prev & Close",'Fact'[OnTime / Overdue] = "Overdue", 'Fact'[Current])
+		lineageTag: 061ca332-2a83-4494-bfcc-acd315c6f681
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Compliance Rate Projection' = if(ISBLANK([# Close Ontime Projection]+[# Close Overdue Projection]),1, IF([# Close Ontime Projection]=0,0, DIVIDE([# Close Ontime Projection],([# Close Ontime Projection]+[# Close Overdue Projection]),0)))
+		lineageTag: e4bf2ced-2210-4381-a37f-a37cfa153d72
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure selectedUrlFile = SELECTEDVALUE('Fact'[URL_File])
+		lineageTag: 53a8bcac-9bdf-4c90-8ffc-5539a1037b48
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure HorizonColorDays =
+			var selectedHorizon = SELECTEDVALUE(DimCalendar[HorizonDay])
+			return SWITCH(selectedHorizon ,"Past","#ffa69e","30 J Glissants","#f4f1bb","+30J","#9bc1bc")
+		lineageTag: b1201889-1924-4f17-a89b-b02d4ac5882c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure HorizonColorMonths =
+			var selectedHorizon = SELECTEDVALUE(DimCalendar[HorizonMonth])
+			return SWITCH(selectedHorizon ,"Past","#ffa69e","Ce mois","#f4f1bb","Autres","#9bc1bc")
+		lineageTag: 89d5b8dc-fcf3-4c9a-9155-f54d2dc1109e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Open & Overdue' = CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id] ),All(DimMetrics),'Fact'[MetricName]="# VQMS Action/Event Due" || 'Fact'[MetricName]="# Risk Due" || 'Fact'[MetricName]="# WO Due" || 'Fact'[MetricName]="# WO Review Due" || 'Fact'[MetricName]="# VQD-Peremption Due"  || 'Fact'[MetricName]="# MERP Notification Due"  || 'Fact'[MetricName]="# MERP Task Due" ,'Fact'[OnTime / Overdue] = "Overdue", 'Fact'[Current] , All(DimCalendar))
+		lineageTag: 605ae509-4fdf-40c0-830d-f69b9ab43754
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Items Assigned Ontime' = CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id] ),All(DimMetrics),'Fact'[MetricName]="# MyLearning Due" ,'Fact'[OnTime / Overdue] = "OnTime", all(DimCalendar))
+		lineageTag: 18be421e-e105-40ae-a73d-3be115471a60
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '# Items Assigned Overdue' = CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id] ),All(DimMetrics),'Fact'[MetricName]="# MyLearning Due" ,'Fact'[OnTime / Overdue] = "Overdue", 'Fact'[IRD] = "1")
+		lineageTag: ded8b581-2cb8-4a1b-8bc5-3658c1b928a1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure highlightIRD = if(SELECTEDVALUE('Fact'[IRD])="1","#D6B746")
+		lineageTag: e7d57415-7ced-476e-a46e-a0a8a57970bf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ComplianceNumerator = ```
+			[# Close Ontime]+
+			CALCULATE(Sum('Fact'[ActualColumn1]),All(DimMetrics),'Fact'[MetricName]="% Compliant MyLearning TCDB"  ) + 
+			CALCULATE(Sum('Fact'[ActualColumn1]),All(DimMetrics),'Fact'[MetricName]="%On Time Critical WO"  ) + 
+			CALCULATE(Sum('Fact'[ActualColumn1]),All(DimMetrics),'Fact'[MetricName]="%Critical Calibration and Inspection Success Rate" )
+			```
+		lineageTag: 63fa27b5-0475-471f-b620-bb8a2c4c64b0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ComplianceDenominator = ```
+			[# Close Ontime]+[# Close OVerdue]+
+			CALCULATE(Sum('Fact'[ActualColumn2]),All(DimMetrics),'Fact'[MetricName]="% Compliant MyLearning TCDB"  ) + 
+			CALCULATE(Sum('Fact'[ActualColumn2]),All(DimMetrics),'Fact'[MetricName]="%On Time Critical WO"  ) + 
+			CALCULATE(Sum('Fact'[ActualColumn2]),All(DimMetrics),'Fact'[MetricName]="%Critical Calibration and Inspection Success Rate" )
+			```
+		lineageTag: 9f7a4bde-c863-4e59-8005-d1493e179080
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Trend Open EE' = ```
+			var _selecteddate =Max(DimCalendar[Date]) 
+			VAR _isSpecialMetric = 
+			    SELECTEDVALUE(DimMetrics[MetricName]) = "# VQMS Action/Event Created EE"
+			return    
+			CALCULATE(DISTINCTCOUNTNOBLANK( 'Fact'[Id]),All(DimCalendar[Date]),'Fact'[ExpandInvestigationDate]<= _selecteddate && ('Fact'[CompletionDate]>= _selecteddate || ISBLANK('Fact'[CompletionDate])), CROSSFILTER ( DimCalendar[Date], 'Fact'[Date], NONE ),
+			All(DimMetrics),OR( _isSpecialMetric &&  ('DimMetrics'[MetricName] = "# VQMS Action/Event Created" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Due" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Close"), not  _isSpecialMetric && 'DimMetrics'[MetricName] = SELECTEDVALUE(DimMetrics[MetricName]) ))
+			```
+		lineageTag: 3f06f7cd-1fe9-46f4-950a-a0085b1e2889
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LT_Labo =
+			
+			CALCULATE( MEDIANX(
+			    'Fact',
+			    VAR DetectedDate = 'Fact'[VQMS_DateDetected]
+			    VAR DateEE = 'Fact'[ExpandInvestigationDate]
+			    VAR DateClosed = 'Fact'[CompletionDate]
+			    VAR TodayDate = TODAY()
+			
+			    RETURN
+			        IF(
+			            NOT ISBLANK(DateEE),
+			            DATEDIFF(DetectedDate, DateEE, DAY),
+			            IF(
+			                NOT ISBLANK(DateClosed),
+			                DATEDIFF(DetectedDate, DateClosed, DAY),
+			                DATEDIFF(DetectedDate, TodayDate, DAY)
+			            )
+			        )
+			),ALL( 'DimMetrics' ),'DimMetrics'[MetricName] = "# VQMS Action/Event Created" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Due" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Close"  ,'Fact'[Current] ,CROSSFILTER(DimCalendar[Date],'Fact'[Date],None), USERELATIONSHIP(DimCalendar[Date],'Fact'[ExpandInvestigationDate]))
+		lineageTag: d7f9aad4-f0b8-4e26-a693-b1bda0ba3ec6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure LT_EE = ```
+			
+			CALCULATE( 
+			    MEDIANX(
+			    'Fact',
+			    VAR DateEE = 'Fact'[ExpandInvestigationDate]
+			    VAR DateClosed = 'Fact'[CompletionDate]
+			    VAR TodayDate = TODAY()
+			
+			    RETURN
+			        IF(
+			            NOT ISBLANK(DateClosed),
+			            DATEDIFF(DateEE, DateClosed, DAY),
+			            DATEDIFF(DateEE, TodayDate, DAY)
+			        )
+			), ALL( 'DimMetrics' ),'DimMetrics'[MetricName] = "# VQMS Action/Event Created" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Due" ||'DimMetrics'[MetricName] = "# VQMS Action/Event Close"  ,'Fact'[Current] ,CROSSFILTER(DimCalendar[Date],'Fact'[Date],None), USERELATIONSHIP(DimCalendar[Date],'Fact'[ExpandInvestigationDate]))
+			```
+		lineageTag: 793d7654-39fd-4810-a179-3bf1508c4fb6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Digital_Age_Moyen_Backlog = ```
+			VAR d = MAX(DimCalendar[Date])
+			RETURN
+			AVERAGEX(
+			    FILTER(
+			        ALL('Fact'), 
+			    'Fact'[MetricName] ="Digital_PlannerTask" && 
+			        'Fact'[CreationDate] <= d
+			            && (ISBLANK('Fact'[CompletionDate]) || 'Fact'[CompletionDate] > d)
+			    ),
+			    DATEDIFF('Fact'[CreationDate], d, DAY)
+			)
+			
+			```
+		lineageTag: 090667b7-fd02-4122-9a25-aba2efe02e87
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Digital_Backlog_Total = ```
+			VAR d = MAX(DimCalendar[Date])
+			RETURN
+			CALCULATE(
+			    COUNTROWS('Fact'),
+			    FILTER(
+			        ALL('Fact'),'Fact'[MetricName] ="Digital_PlannerTask" && 
+			        'Fact'[CreationDate] <= d
+			            && (
+			                ISBLANK('Fact'[CompletionDate])
+			                || 'Fact'[CompletionDate] > d
+			            )
+			    )
+			)
+			```
+		lineageTag: 1ec5e89e-ad6f-49f5-96aa-e0ab449d439b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure CTS_Proj_DPI = ```
+			
+			CALCULATE(
+			    DIVIDE( SUM(Fact[ActualColumn1]), SUM(Fact[ActualColumn2]), BLANK() ),
+			    REMOVEFILTERS(Fact[ID_PPM]),
+			    Fact[ID_PPM] = 6
+			)
+			
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: f2850321-bee2-4776-8a7a-ab1256766198
+
+	measure CTS_Proj_MDI =
+			
+			CALCULATE(
+			    DIVIDE( SUM(Fact[ActualColumn1]), SUM(Fact[ActualColumn2]), BLANK() ),
+			    REMOVEFILTERS(Fact[ID_PPM]),
+			    Fact[ID_PPM] = 3
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 41f2b0df-5676-44e9-b146-ae3f309975f2
+
+	partition 'Mesures Calculs' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [NotUse = _t]),
+				    #"Type modifié" = Table.TransformColumnTypes(Source,{{"NotUse", type text}}),
+				    #"Colonnes supprimées" = Table.RemoveColumns(#"Type modifié",{"NotUse"})
+				in
+				    #"Colonnes supprimées"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

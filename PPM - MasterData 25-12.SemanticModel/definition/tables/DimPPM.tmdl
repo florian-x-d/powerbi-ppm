@@ -1,0 +1,119 @@
+table DimPPM
+	lineageTag: 7ba18ad9-8b3b-4fe2-b15b-50c95202b732
+
+	column Id_PPM
+		dataType: int64
+		formatString: 0
+		lineageTag: d446f134-a273-40c5-a498-1a670535c993
+		summarizeBy: none
+		sourceColumn: Id_PPM
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level1
+		dataType: string
+		lineageTag: c0476e94-b106-4353-aa80-8d07833075f1
+		summarizeBy: none
+		sourceColumn: Level1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level2
+		dataType: string
+		lineageTag: b8581d5d-a7cb-42de-821f-e1a086814a1f
+		summarizeBy: none
+		sourceColumn: Level2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level3
+		dataType: string
+		lineageTag: 94f244a1-f261-4d4d-8d95-f8dc27ee8396
+		summarizeBy: none
+		sourceColumn: Level3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level4
+		dataType: string
+		lineageTag: f1d4112c-3f48-42d5-b745-601918e48890
+		summarizeBy: none
+		sourceColumn: Level4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: 9239cbb6-828b-43bd-92d3-4a44355218f2
+		summarizeBy: none
+		sourceColumn: Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column OwnerMudId
+		dataType: string
+		lineageTag: 02a3629b-7daf-4941-a1fe-956607cd8c0c
+		summarizeBy: none
+		sourceColumn: OwnerMudId
+
+		annotation SummarizationSetBy = Automatic
+
+	column KeyLieuProd
+		dataType: string
+		lineageTag: d299df88-6be8-4215-88f6-82fbf1607901
+		summarizeBy: none
+		sourceColumn: KeyLieuProd
+
+		annotation SummarizationSetBy = Automatic
+
+	column Visible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5f3e89a2-fd07-425d-aaf3-6e62c8c485bd
+		summarizeBy: none
+		sourceColumn: Visible
+
+		annotation SummarizationSetBy = Automatic
+
+	column URL
+		dataType: string
+		lineageTag: ceca03c6-d59a-4e8f-8c15-eae18a3e6a37
+		summarizeBy: none
+		sourceColumn: URL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prefixe
+		dataType: string
+		lineageTag: 1c0145b2-8420-4a03-a9da-7c5947d2a365
+		summarizeBy: none
+		sourceColumn: Prefixe
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordre_Affichage
+		dataType: int64
+		formatString: 0
+		lineageTag: b5d37d3f-65b1-417a-b1ed-f6faa1bb062d
+		summarizeBy: none
+		sourceColumn: Ordre_Affichage
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPPM-4029e81a-dac2-4b6c-8205-9a433d3cc985 = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+				    #"4e309a95-d799-4a77-bba9-9ab52068c56d" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="4e309a95-d799-4a77-bba9-9ab52068c56d"]}[Data],
+				    DImPPM_ = #"4e309a95-d799-4a77-bba9-9ab52068c56d"{[entity="DImPPM",version=""]}[Data]
+				in
+				    DImPPM_
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

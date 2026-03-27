@@ -1,0 +1,244 @@
+relationship 74ffb3a0-970e-4b58-9201-c72c4011bea1
+	fromColumn: Fact.Date
+	toColumn: DimCalendar.Date
+
+relationship 9511c8f2-2982-417c-846a-a2ac3d01ddf9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: LatestRefresh.'UTC Time'
+	toColumn: LocalDateTable_03c0cfcb-f599-4eec-8671-18123134c5d2.Date
+
+relationship f0321eb6-2635-443d-a000-42a8bc90a07b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimMaterial.LAST_UPDATE_ON
+	toColumn: LocalDateTable_82b5434e-c35b-4bd5-9fa6-453744dad81a.Date
+
+relationship cca992ae-93e6-4f1e-b4cc-b662cb287c43
+	fromColumn: Fact.Material
+	toColumn: DimMaterial.Material
+
+relationship e958e92e-7fc4-4e3f-95e4-aacba0245e6e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.MERP_RequiredStart
+	toColumn: LocalDateTable_c9cfc79a-09e0-4f67-b3d1-e1d94b3d3ce3.Date
+
+relationship 867050a6-8d04-41d8-9246-55cfa6802f71
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.PrevCompletionDate
+	toColumn: LocalDateTable_e5b99844-a10e-4bd7-bbdd-5fad7d8cf715.Date
+
+relationship 5eb9bb35-c843-4260-b781-257a9654aa80
+	fromColumn: Fact.KeyLieuProd
+	toColumn: DimSecteur.KeyLieuProd
+
+relationship 55c1f6d4-9c10-4a25-bd6b-02477895803f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.DOOS_Event_Predicted_Start_Date
+	toColumn: LocalDateTable_c3ff9c65-8f7d-46ff-8f35-5acbc7512cd4.Date
+
+relationship 80d2f8f7-9217-48d6-9373-53adeff77ae9
+	fromColumn: Fact.'Stade Composant'
+	toColumn: DimStadeComposant.'Stade Composant'
+
+relationship a507d8c9-426e-49a7-a763-878e2b06d7d1
+	fromColumn: DimHierarchie.ManagerId
+	toColumn: DimPPM.OwnerMudId
+
+relationship aaffd9ae-f62a-4794-965c-ec12eee9b22f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.Last_Refresh
+	toColumn: LocalDateTable_fe3f8c71-1235-4b53-97c3-58ae00d8a829.Date
+
+relationship b360e0e5-32ee-4878-8f50-87bda3613c3a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimMetrics.Created
+	toColumn: LocalDateTable_d5cb90c7-3750-40e3-9ee0-76278bca15d9.Date
+
+relationship 994d3db5-751d-4446-9ac0-4fa618ac2925
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.Gemba_PlanificationDate
+	toColumn: LocalDateTable_f76e4148-dd12-422c-be1a-4da9325a6c2b.Date
+
+relationship 41988679-ed88-4be5-8f24-1dd62432bfac
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.Gemba_RealisationDate
+	toColumn: LocalDateTable_dd84a055-7d9d-48f8-b34a-0acb7c33fd34.Date
+
+relationship 45578880-883d-400c-8058-1f80c6bebed1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.DOOS_Event_Start_Date
+	toColumn: LocalDateTable_502d5267-040b-4e6c-a560-2e481c336d2a.Date
+
+relationship adbd00aa-8f8b-46e6-8d01-849b98285f54
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.DOOS_Event_End_Date
+	toColumn: LocalDateTable_3ffdd75c-cb86-432b-acb8-093525c1fcd5.Date
+
+relationship 0b10b46d-1216-ca20-3e59-b8aab6e81d4b
+	fromColumn: Fact.KeyCC_FL
+	toColumn: DimFunctionalLoc.KeyCC_FL
+
+relationship abdd0394-0ef9-413e-8447-0b310ac854fd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.EBT_Ope_Actual_finish
+	toColumn: LocalDateTable_934eebdc-5e22-4cf1-a9cc-f36ad9727d80.Date
+
+relationship d474bc79-b3d7-9fcd-e863-851653198da8
+	isActive: false
+	fromColumn: Fact.CompletionDate
+	toColumn: DimCalendar.Date
+
+relationship b4a7c97a-1572-dfed-d897-f36f27064d65
+	isActive: false
+	fromColumn: Fact.DueDate
+	toColumn: DimCalendar.Date
+
+relationship AutoDetected_95b8c913-6b57-42df-85ff-50f6099d2feb
+	crossFilteringBehavior: bothDirections
+	fromColumn: DimMetrics.ParentMetric
+	toColumn: DimParentMetric.ParentMetric
+
+relationship 34d100b9-40b4-240a-de39-1014984e2b34
+	fromColumn: Fact.MetricName
+	toColumn: DimParentMetric.ParentMetric
+
+relationship 05e101b0-add6-821e-c64e-33850350fff5
+	fromColumn: Fact.MudID
+	toColumn: DimMudID.MudId
+
+relationship 3903a79b-b957-eccf-5879-283eff8e79f8
+	crossFilteringBehavior: bothDirections
+	fromColumn: DimHierarchie.MudId
+	toColumn: DimMudID.MudId
+
+relationship d4a28766-68fc-4b17-8be1-7596936f46cd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.Lift_sample_received_date
+	toColumn: LocalDateTable_c82c7c71-171f-4eb8-9858-364620f826df.Date
+
+relationship AutoDetected_87421332-5d39-484c-b8ae-c4cae043ca7b
+	fromColumn: Fact.IDProfit
+	toColumn: DimSieraProfit.IDProfit
+
+relationship d88c53e3-658b-cc3d-1bb1-8a2b880553a2
+	fromColumn: Fact.Localisation1
+	toColumn: DimStructureGPS.ID
+
+relationship b866b686-18e8-4a03-832b-e87a826d2e4b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.PPM_Date1
+	toColumn: LocalDateTable_aa05d032-aea0-4432-99e1-c046a923c1d3.Date
+
+relationship 0550360f-7aa7-4502-999f-1998a2681a1c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.PPM_Date2
+	toColumn: LocalDateTable_881f602a-1f33-4832-9351-9a79212ff6e8.Date
+
+relationship 51a8ce22-d6ef-4e88-8dd5-f8452213440e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.PPM_Date3
+	toColumn: LocalDateTable_a009c880-3bff-46b9-a609-47db7d67294a.Date
+
+relationship b78c560a-8d56-4bf6-99db-57a2b48d5202
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.PPM_Date4
+	toColumn: LocalDateTable_03c643c5-d4c4-4c6f-9af2-7b7559b124ab.Date
+
+relationship 839a6b9e-8a0b-409d-9558-f7e573e48c94
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.PPM_Date5
+	toColumn: LocalDateTable_878a12ee-459b-4244-a042-f758a846a879.Date
+
+relationship 60870508-b9a0-4287-87ae-9b93aeba21bc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.PPM_OccA1
+	toColumn: LocalDateTable_6e9f8c25-bd1d-446d-ab1f-3b58d9bbcf8c.Date
+
+relationship e7ab8836-74c3-4484-965f-7419d582078f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.PPM_OccA2
+	toColumn: LocalDateTable_0d6edf01-9cf7-4d63-91b4-9121ea6785f7.Date
+
+relationship 9464f796-b47b-4e87-90f9-de168e2a2901
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.PPM_OccA3
+	toColumn: LocalDateTable_544479fe-d284-40f5-9132-eb00831117e3.Date
+
+relationship 9f2bc84f-0fe4-47dc-9c27-44ef3dc7fdbc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.DatePrevCloture
+	toColumn: LocalDateTable_f56148cd-517e-4040-a27c-9944f19fa301.Date
+
+relationship f0dce190-c5f0-4af7-b416-4b5b2d36602f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.MERP_WO_Review_Date
+	toColumn: LocalDateTable_46a732e7-09f4-4323-827c-8c289b0ca799.Date
+
+relationship fa063a1e-ebe7-45b0-8075-19f08b4886aa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.MERP_WO_Review_Due_Date
+	toColumn: LocalDateTable_dffbb58e-6152-4ad5-881e-8d6ca0b56d7c.Date
+
+relationship ff2b5e97-4b3e-4285-b38b-46eacb5b5726
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.RefDate
+	toColumn: LocalDateTable_0f19a61e-29b3-4cab-b4ca-3553fd07b070.Date
+
+relationship 4e911e5b-6ac0-4e11-81e5-50216fac3f31
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.VQMS_DateIssueOccured
+	toColumn: LocalDateTable_71762e9e-0f28-455c-8dea-5d4cbaaf8a40.Date
+
+relationship e301a90d-655f-4d7f-8965-3ffe602a624a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.ParentDueDate
+	toColumn: LocalDateTable_d5c5b366-105c-4374-a957-19d261a9e9c2.Date
+
+relationship cb806a76-0539-4920-98c4-14041881c2be
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.MinIED_Pack
+	toColumn: LocalDateTable_822deaf7-51d5-4b7e-93f9-87d080d45533.Date
+
+relationship c967fc60-1a8e-1b63-8ab0-acbea33c2dd2
+	isActive: false
+	fromColumn: Fact.CreationDate
+	toColumn: DimCalendar.Date
+
+relationship ffd688e8-eeb7-6eea-f091-6f679424fbf9
+	isActive: false
+	fromColumn: Fact.ExpandInvestigationDate
+	toColumn: DimCalendar.Date
+
+relationship 2b387a16-af1a-4462-90b9-66eddd36e789
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.MinIED_AllStages
+	toColumn: LocalDateTable_6b56136d-8fc6-4767-bf2c-b53ad01b744c.Date
+
+relationship f0bbd640-0c9c-4285-bae7-4d7653c329de
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.StartDate
+	toColumn: LocalDateTable_93b56817-33ac-442b-84e2-2be5bcffa620.Date
+
+relationship c9b289dc-a78a-5130-9d52-69456037c832
+	isActive: false
+	fromColumn: Fact.VQMS_DateDetected
+	toColumn: DimCalendar.Date
+
+relationship d8215e95-64a9-4946-b3b9-04ff59987f42
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.Modified
+	toColumn: LocalDateTable_a4d80aed-a0a1-41aa-b733-e3312d68b259.Date
+
+relationship 7ea0a811-8507-4585-9a24-13719fe5c443
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.Created
+	toColumn: LocalDateTable_bbee4607-2a8a-48b8-b058-180c22c8249f.Date
+
+relationship cd003ef9-084f-7082-65f8-36b20a492516
+	fromColumn: Fact.MudID
+	toColumn: DimEmploye.MudID
+
+relationship 27c35471-5f75-40d5-86dc-6cd8fdb15a66
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact.MERP_PM_ImpactAssessment_CompletionDate
+	toColumn: LocalDateTable_acd9a8bd-f9cd-4de0-b168-6e4603e6eb41.Date
+

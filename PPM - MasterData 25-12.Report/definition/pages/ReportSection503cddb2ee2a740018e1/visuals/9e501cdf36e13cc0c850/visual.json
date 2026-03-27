@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "9e501cdf36e13cc0c850",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 5000,
+    "height": 2778.6771169835306,
+    "width": 1764.1382997331657,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "GP PROCESS MANAGEMENT",
+    "groupMode": "ScaleMode"
+  }
+}

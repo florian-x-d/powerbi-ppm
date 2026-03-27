@@ -1,0 +1,84 @@
+model Model
+	defaultMode: directQuery
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: fr-FR
+	maxParallelismPerRefresh: 1
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Dossier avec les sources
+queryGroup Fact
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup Dimensions
+
+	annotation PBI_QueryGroupOrder = 1
+
+annotation PBI_QueryOrder = ["LatestRefresh","Mesures Calculs","DimSieraProfit","DimMetrics","DimCalendar","DimSecteur","DimHierarchie","DimMaterial","DimPPM","DimStadeComposant","Fact_PPM","Fact_ArretProd","Fact_Pertes","Fact_Objectifs","Fact","Fact_Lift","Fact_eGemba","FactReinjections","Fact_Logstique","Fact_Volumes","Fact_OEE","Fact_eGembaVisite","FactFicheIncident","FactTourDeLigne","Fact_GPS","Fact_Formation","FacteGembaAction","Fact_Risks","Fact_SSE","Fact_MyLearning","Fact_3Z","Fact_EDR_PPM","Fact_VeevaDocsforPPM","FactEBT_PPM","DimFunctionalLoc","Fact_RM","Fact_WO_PPM","Fact_MLT","Fact_OneGPS","DimParentMetric","DimMudID","Fact_FinanceTransformation","Fact_RH","DimStructureGPS","Fact_VQMS_Actions_Events","Fact_Notif_MERP","Fact_KPI_From_OEPD","Fact_Batch_Release_ForPPM","DimEmploye","Fact_SCR_ManualDataEntry","SQLServerName","Fact_Manual_For_PPM","ReportName","Portail_PBI"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation __TEdtr = 1
+
+annotation PBI_ProTooling = ["CalcGroup","DevMode","DaxQueryView_Desktop","WebModelingEdit","TMDLView_Desktop"]
+
+ref table 'Mesures Calculs'
+ref table LatestRefresh
+ref table Fact
+ref table DimMetrics
+ref table DimCalendar
+ref table DateTableTemplate_ba648a38-688a-4e8c-9eb4-191306cb962d
+ref table LocalDateTable_03c0cfcb-f599-4eec-8671-18123134c5d2
+ref table DimMaterial
+ref table LocalDateTable_82b5434e-c35b-4bd5-9fa6-453744dad81a
+ref table LocalDateTable_c9cfc79a-09e0-4f67-b3d1-e1d94b3d3ce3
+ref table LocalDateTable_e5b99844-a10e-4bd7-bbdd-5fad7d8cf715
+ref table DimSecteur
+ref table LocalDateTable_c3ff9c65-8f7d-46ff-8f35-5acbc7512cd4
+ref table DimStadeComposant
+ref table 'Mesures Affichage'
+ref table DimHierarchie
+ref table DimPPM
+ref table LocalDateTable_fe3f8c71-1235-4b53-97c3-58ae00d8a829
+ref table LocalDateTable_d5cb90c7-3750-40e3-9ee0-76278bca15d9
+ref table LocalDateTable_f76e4148-dd12-422c-be1a-4da9325a6c2b
+ref table LocalDateTable_dd84a055-7d9d-48f8-b34a-0acb7c33fd34
+ref table LocalDateTable_502d5267-040b-4e6c-a560-2e481c336d2a
+ref table LocalDateTable_3ffdd75c-cb86-432b-acb8-093525c1fcd5
+ref table DimFunctionalLoc
+ref table LocalDateTable_934eebdc-5e22-4cf1-a9cc-f36ad9727d80
+ref table DimParentMetric
+ref table DimMudID
+ref table LocalDateTable_c82c7c71-171f-4eb8-9858-364620f826df
+ref table DimSieraProfit
+ref table DimStructureGPS
+ref table LocalDateTable_aa05d032-aea0-4432-99e1-c046a923c1d3
+ref table LocalDateTable_881f602a-1f33-4832-9351-9a79212ff6e8
+ref table LocalDateTable_a009c880-3bff-46b9-a609-47db7d67294a
+ref table LocalDateTable_03c643c5-d4c4-4c6f-9af2-7b7559b124ab
+ref table LocalDateTable_878a12ee-459b-4244-a042-f758a846a879
+ref table LocalDateTable_6e9f8c25-bd1d-446d-ab1f-3b58d9bbcf8c
+ref table LocalDateTable_0d6edf01-9cf7-4d63-91b4-9121ea6785f7
+ref table LocalDateTable_544479fe-d284-40f5-9132-eb00831117e3
+ref table 'Groupe de calcul'
+ref table LocalDateTable_f56148cd-517e-4040-a27c-9944f19fa301
+ref table LocalDateTable_46a732e7-09f4-4323-827c-8c289b0ca799
+ref table LocalDateTable_dffbb58e-6152-4ad5-881e-8d6ca0b56d7c
+ref table LocalDateTable_0f19a61e-29b3-4cab-b4ca-3553fd07b070
+ref table LocalDateTable_71762e9e-0f28-455c-8dea-5d4cbaaf8a40
+ref table LocalDateTable_d5c5b366-105c-4374-a957-19d261a9e9c2
+ref table LocalDateTable_822deaf7-51d5-4b7e-93f9-87d080d45533
+ref table LocalDateTable_6b56136d-8fc6-4767-bf2c-b53ad01b744c
+ref table LocalDateTable_93b56817-33ac-442b-84e2-2be5bcffa620
+ref table LocalDateTable_a4d80aed-a0a1-41aa-b733-e3312d68b259
+ref table LocalDateTable_bbee4607-2a8a-48b8-b058-180c22c8249f
+ref table DimEmploye
+ref table Portail_PBI
+ref table LocalDateTable_acd9a8bd-f9cd-4de0-b168-6e4603e6eb41
+
+ref cultureInfo fr-FR
+

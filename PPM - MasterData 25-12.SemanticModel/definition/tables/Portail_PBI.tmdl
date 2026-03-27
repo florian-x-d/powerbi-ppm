@@ -1,0 +1,33 @@
+table Portail_PBI
+	lineageTag: fa1fe1b6-0428-4adf-a0f7-725a03268913
+
+	column Nom
+		dataType: string
+		lineageTag: 9b9038ce-f0b4-4369-9057-d7ca646c50d6
+		summarizeBy: none
+		sourceColumn: Nom
+
+		annotation SummarizationSetBy = Automatic
+
+	column RAG
+		dataType: string
+		lineageTag: 20abdb4b-6dfa-4ec1-b9d9-9e9b54d57fc6
+		summarizeBy: none
+		sourceColumn: RAG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Portail_PBI = m
+		mode: import
+		source =
+				let
+				    Source = SharePoint.Tables("https://myteams.gsk.com/sites/pscevreux", [Implementation="2.0", ViewMode="Default"]),
+				    #"81759661-3d51-4320-86f3-0823fa631be2" = Source{[Id="81759661-3d51-4320-86f3-0823fa631be2"]}[Items],
+				    #"Autres colonnes supprimées" = Table.SelectColumns(#"81759661-3d51-4320-86f3-0823fa631be2",{"Nom", "RAG"})
+				in
+				    #"Autres colonnes supprimées"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

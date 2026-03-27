@@ -1,0 +1,60 @@
+table DimSieraProfit
+	lineageTag: b3c88fe1-e1e5-4a2e-b27e-7153e967dd71
+
+	column 'Siera Brand Desc'
+		dataType: string
+		lineageTag: 3950e545-8073-49df-a47f-732d4d8a947c
+		summarizeBy: none
+		sourceColumn: Siera Brand Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	column IDProfit
+		dataType: string
+		lineageTag: 1399260b-759e-4cae-b6f2-cd12ef0d1678
+		summarizeBy: none
+		sourceColumn: IDProfit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SIERA Brand Text'
+		dataType: string
+		lineageTag: c962b997-ed01-4c84-9a6a-6fe1b8d2f032
+		summarizeBy: none
+		sourceColumn: SIERA Brand Text
+
+		annotation SummarizationSetBy = Automatic
+
+	column GM/Specialty
+		dataType: string
+		lineageTag: e6c6eada-268d-4765-80e2-4b430bd7ad99
+		summarizeBy: none
+		sourceColumn: GM/Specialty
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Top 20 Brands'
+		dataType: string
+		lineageTag: 98744b40-367c-44c8-93ab-02fe36ae5b0f
+		summarizeBy: none
+		sourceColumn: Top 20 Brands
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSieraProfit = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+				    #"e5d2af20-02e2-4b74-8684-5e1010e8df5c" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="e5d2af20-02e2-4b74-8684-5e1010e8df5c"]}[Data],
+				    DimSieraProfit_ = #"e5d2af20-02e2-4b74-8684-5e1010e8df5c"{[entity="DimSieraProfit",version=""]}[Data]
+				in
+				    DimSieraProfit_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

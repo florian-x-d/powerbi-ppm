@@ -1,0 +1,32 @@
+table LatestRefresh
+	lineageTag: 95ba36eb-ee06-42c6-aa76-f6a14d069593
+
+	column 'UTC Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8d32d9c0-11a6-4792-8b5d-d4f4af9fb20e
+		summarizeBy: none
+		sourceColumn: UTC Time
+
+		variation Variation
+			isDefault
+			relationship: 9511c8f2-2982-417c-846a-a2ac3d01ddf9
+			defaultHierarchy: LocalDateTable_03c0cfcb-f599-4eec-8671-18123134c5d2.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LatestRefresh = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Colonne 1" = _t]),
+				    #"Personnalisée ajoutée" = Table.AddColumn(Source, "UTC Time", each DateTimeZone.FixedUtcNow()),
+				    #"Type modifié" = Table.TransformColumnTypes(#"Personnalisée ajoutée",{{"Colonne 1", type text}, {"UTC Time", type datetimezone}}),
+				    #"Colonnes supprimées" = Table.RemoveColumns(#"Type modifié",{"Colonne 1"})
+				in
+				    #"Colonnes supprimées"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,373 @@
+table DimEmploye
+	isHidden
+	lineageTag: 5bffc37b-5061-4286-a26d-e7c761f7b449
+
+	column MudID
+		dataType: string
+		isHidden
+		lineageTag: 1fb67d5e-3cf3-4c73-a448-5ac2ba5d361f
+		summarizeBy: none
+		sourceColumn: MudID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom
+		dataType: string
+		isHidden
+		lineageTag: 33aa8f71-517d-452d-9a00-2209e3c2d3ab
+		summarizeBy: none
+		sourceColumn: Nom
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column mail
+		dataType: string
+		isHidden
+		lineageTag: 1705b404-a405-42de-9dbd-1a0c56241546
+		summarizeBy: none
+		sourceColumn: mail
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerChainIDs
+		dataType: string
+		isHidden
+		lineageTag: a962eb14-c162-43f2-8dec-260060bd5a9b
+		summarizeBy: none
+		sourceColumn: ManagerChainIDs
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerChainNames
+		dataType: string
+		isHidden
+		lineageTag: 5d474279-8811-456b-8732-20301536ee6f
+		summarizeBy: none
+		sourceColumn: ManagerChainNames
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		isHidden
+		lineageTag: b6119bc2-d526-4add-adab-c382dce05ac1
+		summarizeBy: none
+		sourceColumn: Title
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column department
+		dataType: string
+		isHidden
+		lineageTag: 51c61ffe-1bc4-4e96-82f7-9852bad98427
+		summarizeBy: none
+		sourceColumn: department
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeType
+		dataType: string
+		isHidden
+		lineageTag: 5573489d-b533-40c8-87d5-5c1f551164ad
+		summarizeBy: none
+		sourceColumn: EmployeeType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkSite
+		dataType: string
+		isHidden
+		lineageTag: 340cb758-2914-461e-a48b-ee898c18145c
+		summarizeBy: none
+		sourceColumn: WorkSite
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkCountry
+		dataType: string
+		isHidden
+		lineageTag: 05c27f55-b83e-4a82-b51a-6e33117c341c
+		summarizeBy: none
+		sourceColumn: WorkCountry
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkerStatus
+		dataType: string
+		isHidden
+		lineageTag: 04db63cd-e534-4510-96a4-dd26faf449be
+		summarizeBy: none
+		sourceColumn: WorkerStatus
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerID
+		dataType: string
+		isHidden
+		lineageTag: d8f2ff26-a9a4-4947-a548-21bd25b23566
+		summarizeBy: none
+		sourceColumn: ManagerID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nom Manager'
+		dataType: string
+		isHidden
+		lineageTag: 6860756f-4fb7-46c3-8b07-20d9f4380bbe
+		summarizeBy: none
+		sourceColumn: Nom Manager
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OriginalLocation
+		dataType: string
+		isHidden
+		lineageTag: d5f01310-da8c-42b0-b7d9-f6042fb08ac8
+		summarizeBy: none
+		sourceColumn: OriginalLocation
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SLT
+		dataType: string
+		isHidden
+		lineageTag: 829a74ff-d2b9-4e40-8476-1f12cfee55f8
+		summarizeBy: none
+		sourceColumn: SLT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column HierarchyDepth
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ea2f6029-9696-4416-a4d5-6feb258f5da5
+		summarizeBy: none
+		sourceColumn: HierarchyDepth
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level1
+		dataType: string
+		isHidden
+		lineageTag: 3daf7d1d-6ab4-47ed-9b8d-3c787cc2d2cb
+		summarizeBy: none
+		sourceColumn: Level1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level2
+		dataType: string
+		isHidden
+		lineageTag: 0236e10c-00cf-47e0-b0f7-31f9fc58bdb4
+		summarizeBy: none
+		sourceColumn: Level2
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level3
+		dataType: string
+		isHidden
+		lineageTag: 87216a3f-d549-4ef6-805b-f349f8b98af5
+		summarizeBy: none
+		sourceColumn: Level3
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level4
+		dataType: string
+		isHidden
+		lineageTag: bb5f82e8-8ff4-4199-a062-c63bdd660b5e
+		summarizeBy: none
+		sourceColumn: Level4
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level5
+		dataType: string
+		isHidden
+		lineageTag: 6d6a849f-cf5a-40a8-a49b-9fda9f07b2b0
+		summarizeBy: none
+		sourceColumn: Level5
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level6
+		dataType: string
+		isHidden
+		lineageTag: c4cfd4cd-ad89-4f8f-a8c2-aa832b855126
+		summarizeBy: none
+		sourceColumn: Level6
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nbDirectReport
+		dataType: double
+		isHidden
+		lineageTag: 6ef53f13-e4f0-4dcc-8940-47ccffeba23b
+		summarizeBy: none
+		sourceColumn: nbDirectReport
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Nb Direct Report'
+		dataType: double
+		isHidden
+		lineageTag: 4d0fa9b6-28bd-4271-944b-84a83d4dfc59
+		summarizeBy: none
+		sourceColumn: Nb Direct Report
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nbDirectReportGskNonManager
+		dataType: double
+		isHidden
+		lineageTag: 1a9a7aba-8261-49d2-9bfd-c2aedda25e44
+		summarizeBy: none
+		sourceColumn: nbDirectReportGskNonManager
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Nb Direct Manager'
+		dataType: double
+		isHidden
+		lineageTag: 405120cd-40d0-4188-a333-6f84404f3100
+		summarizeBy: none
+		sourceColumn: Nb Direct Manager
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Localisation
+		dataType: string
+		isHidden
+		lineageTag: cbaf3d27-89c5-4e28-a5df-ec8d05aa1dd6
+		summarizeBy: none
+		sourceColumn: Localisation
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GPS Category'
+		dataType: string
+		isHidden
+		lineageTag: 8b1f4ad1-b819-4e78-b303-7670a0174203
+		summarizeBy: none
+		sourceColumn: GPS Category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GPS.CI'
+		dataType: string
+		isHidden
+		lineageTag: 3b0dcc1b-6e77-45e4-9be4-27aa878253aa
+		summarizeBy: none
+		sourceColumn: GPS.CI
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GPS.LSW'
+		dataType: string
+		isHidden
+		lineageTag: cb5a8f16-2218-48f1-946d-8acaa595bc81
+		summarizeBy: none
+		sourceColumn: GPS.LSW
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GPS.3Z'
+		dataType: string
+		isHidden
+		lineageTag: b38ff969-4ead-413e-a48f-b5f3c70f552e
+		summarizeBy: none
+		sourceColumn: GPS.3Z
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimEmploye = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+				    #"ade5b20f-eeb2-43a9-84cf-8aaf32ac0e01" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="ade5b20f-eeb2-43a9-84cf-8aaf32ac0e01"]}[Data],
+				    DimEmploye_ = #"ade5b20f-eeb2-43a9-84cf-8aaf32ac0e01"{[entity="DimEmploye",version=""]}[Data]
+				in
+				    DimEmploye_
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

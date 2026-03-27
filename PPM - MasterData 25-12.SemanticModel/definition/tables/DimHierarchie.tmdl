@@ -1,0 +1,257 @@
+table DimHierarchie
+	lineageTag: 667211b3-50ee-489c-b347-61e5fb5dcd62
+
+	column ManagerId
+		dataType: string
+		lineageTag: 2860d73d-24cd-401e-8a8b-eb4ad443dabd
+		summarizeBy: none
+		sourceColumn: ManagerId
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerName
+		dataType: string
+		lineageTag: 48952b9a-85fc-4b14-8d8b-2408b71123cd
+		summarizeBy: none
+		sourceColumn: ManagerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MudId
+		dataType: string
+		lineageTag: befdb5b7-7a32-4f41-bf21-dbdfc700d802
+		summarizeBy: none
+		sourceColumn: MudId
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom
+		dataType: string
+		lineageTag: 435a199b-b8e5-4fa1-a5be-4a25471213ab
+		summarizeBy: none
+		sourceColumn: Nom
+
+		annotation SummarizationSetBy = Automatic
+
+	column Team
+		dataType: string
+		lineageTag: f23acb4f-b61c-41b5-84e7-e8128a64d949
+		summarizeBy: none
+		sourceColumn: Team
+
+		annotation SummarizationSetBy = Automatic
+
+	column Localisation
+		dataType: string
+		lineageTag: f03340ca-f70d-40c0-a238-a50b9b3d4b59
+		summarizeBy: none
+		sourceColumn: Localisation
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeType
+		dataType: string
+		lineageTag: 81954d16-c45f-4f36-bae7-4b26a0169c13
+		summarizeBy: none
+		sourceColumn: EmployeeType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level1
+		dataType: string
+		lineageTag: 821d8410-d588-408b-8f89-1f95e0db9422
+		summarizeBy: none
+		sourceColumn: Level1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level2
+		dataType: string
+		lineageTag: 6de1ef44-fac6-4973-a404-b870a748a4d1
+		summarizeBy: none
+		sourceColumn: Level2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level3
+		dataType: string
+		lineageTag: 30dfafae-e639-49b2-b1f6-9458eddcac0f
+		summarizeBy: none
+		sourceColumn: Level3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level4
+		dataType: string
+		lineageTag: 8bff6bfb-b28b-4b29-8d7f-ce5d768ba55b
+		summarizeBy: none
+		sourceColumn: Level4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level5
+		dataType: string
+		lineageTag: ccc6bb02-3de5-4161-a1ee-4850a4d52076
+		summarizeBy: none
+		sourceColumn: Level5
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level6
+		dataType: string
+		lineageTag: b6ae4921-3422-4e95-8e86-e81e0d13b860
+		summarizeBy: none
+		sourceColumn: Level6
+
+		annotation SummarizationSetBy = Automatic
+
+	column OriginalLocation
+		dataType: string
+		lineageTag: f42b2b90-c8ff-40b5-856f-a1804648f248
+		summarizeBy: none
+		sourceColumn: OriginalLocation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: ff4835e0-e7fd-4b48-9d96-09d4fff7e5a5
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column department
+		dataType: string
+		lineageTag: 0f67ebfe-5b68-4670-92cf-873bff1da7cd
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = Automatic
+
+	column mail
+		dataType: string
+		lineageTag: 05866321-3e6d-4ef0-b813-aa1d2a4a872d
+		summarizeBy: none
+		sourceColumn: mail
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nb Direct Report'
+		dataType: double
+		lineageTag: 8be10251-32f6-43cb-8255-0e94705ac872
+		summarizeBy: sum
+		sourceColumn: Nb Direct Report
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Nb Direct Manager'
+		dataType: double
+		lineageTag: 9ec45005-8f16-4728-8e6a-c1bb9f14da82
+		summarizeBy: sum
+		sourceColumn: Nb Direct Manager
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SLT
+		dataType: string
+		lineageTag: 3e2b75ec-c757-47c7-8e8c-a5efd5cea229
+		summarizeBy: none
+		sourceColumn: SLT
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GPS Category'
+		dataType: string
+		lineageTag: 0cf4f7ff-0a5b-45ac-86d8-3fff982d00d4
+		summarizeBy: none
+		sourceColumn: GPS Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GPS.CI'
+		dataType: string
+		lineageTag: 7bbfd00e-ff05-4120-8c40-92f49c7259a9
+		summarizeBy: none
+		sourceColumn: GPS.CI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GPS.LSW'
+		dataType: string
+		lineageTag: aafa15dc-dc07-45c3-a4de-98c702ac851f
+		summarizeBy: none
+		sourceColumn: GPS.LSW
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GPS.3Z'
+		dataType: string
+		lineageTag: 1511172f-cb7c-44bb-a91a-c0c324b168f4
+		summarizeBy: none
+		sourceColumn: GPS.3Z
+
+		annotation SummarizationSetBy = Automatic
+
+	column DirectManagerID
+		dataType: string
+		lineageTag: a2daf1a7-fe66-4588-a61d-d1d109cc911b
+		summarizeBy: none
+		sourceColumn: DirectManagerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DirectManagerName
+		dataType: string
+		lineageTag: 84c59941-d1c7-4972-90d7-70fd1ac71e2d
+		summarizeBy: none
+		sourceColumn: DirectManagerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level
+		dataType: int64
+		formatString: 0
+		lineageTag: cbb32c45-934e-4b17-808f-ef29999a4b7d
+		summarizeBy: sum
+		sourceColumn: Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManagerWorkSite
+		dataType: string
+		lineageTag: 45a7d483-b6d3-40d3-bd17-b1c89f70be1a
+		summarizeBy: none
+		sourceColumn: ManagerWorkSite
+
+		annotation SummarizationSetBy = Automatic
+
+	column WorkerStatus
+		dataType: string
+		lineageTag: e2267a6a-d993-4b9d-8326-50db8e578001
+		summarizeBy: none
+		sourceColumn: WorkerStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimHierarchie-e0b7653f-883a-4d87-a41c-d9f068a702fe = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+				    #"ade5b20f-eeb2-43a9-84cf-8aaf32ac0e01" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="ade5b20f-eeb2-43a9-84cf-8aaf32ac0e01"]}[Data],
+				    DimHierarchie_ = #"ade5b20f-eeb2-43a9-84cf-8aaf32ac0e01"{[entity="DimHierarchie",version=""]}[Data]
+				in
+				    DimHierarchie_
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "fb4e9beeb641161b12e3",
+  "position": {
+    "x": 1829.591836734694,
+    "y": 98.9795918367347,
+    "z": 1000,
+    "height": 2780.612244897959,
+    "width": 1750,
+    "tabOrder": 5000
+  },
+  "visualGroup": {
+    "displayName": "GP PERF MANAGEMENT",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

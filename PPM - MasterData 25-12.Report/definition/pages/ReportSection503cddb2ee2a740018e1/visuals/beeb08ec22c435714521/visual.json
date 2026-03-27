@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "beeb08ec22c435714521",
+  "position": {
+    "x": 17.193540341688529,
+    "y": 100,
+    "z": 4000,
+    "height": 1408.3333333333335,
+    "width": 1744.4444444444446
+  },
+  "visualGroup": {
+    "displayName": "GP POWERAPPS",
+    "groupMode": "ScaleMode"
+  }
+}

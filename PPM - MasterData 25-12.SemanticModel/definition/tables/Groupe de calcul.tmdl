@@ -1,0 +1,30 @@
+table 'Groupe de calcul'
+	lineageTag: 924b5168-7ae1-4747-9609-87389d798b70
+
+	calculationGroup
+		precedence: 1
+
+		calculationItem ReplaceBlankBy0 = if( IsBlank(Selectedmeasure()) , Selectedmeasure() +0 , Selectedmeasure())
+
+		calculationItem ReplaceBlankBy0_Hierarchie = if( IsBlank(Selectedmeasure())  && HASONEVALUE(DimHierarchie[Nom]), Selectedmeasure() +0 , Selectedmeasure())
+
+		calculationItem ReplaceBlankBy0_Day = if( IsBlank(Selectedmeasure())  && HASONEVALUE(DimCalendar[Day]) && HASONEVALUE(DimMetrics[MetricName]), Selectedmeasure() +0 , Selectedmeasure())
+
+	column Replace_Blank_By_0
+		dataType: string
+		lineageTag: 1b2ebb99-4f59-4745-a6a3-ab4c90f583e9
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: cb68bde9-c40c-4275-84de-14795a7bde5f
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

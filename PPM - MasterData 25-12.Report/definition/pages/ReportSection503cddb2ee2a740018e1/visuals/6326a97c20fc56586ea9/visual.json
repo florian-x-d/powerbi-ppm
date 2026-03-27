@@ -1,0 +1,519 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "6326a97c20fc56586ea9",
+  "position": {
+    "x": 921.11111111111109,
+    "y": 1430,
+    "z": 10000,
+    "height": 270,
+    "width": 825.55555555555554,
+    "tabOrder": 16000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_PPM"
+                    }
+                  },
+                  "Property": "PPM_Text"
+                }
+              },
+              "queryRef": "Fact_PPM.PPM_Text",
+              "nativeQueryRef": "Probleme",
+              "displayName": "Probleme"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_PPM"
+                    }
+                  },
+                  "Property": "PPM_Date1"
+                }
+              },
+              "queryRef": "Fact_PPM.PPM_Date1",
+              "nativeQueryRef": "Occurrence 1",
+              "displayName": "Occurrence 1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_PPM"
+                    }
+                  },
+                  "Property": "PPM_Date2"
+                }
+              },
+              "queryRef": "Fact_PPM.PPM_Date2",
+              "nativeQueryRef": "Occurrence 2",
+              "displayName": "Occurrence 2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_PPM"
+                    }
+                  },
+                  "Property": "PPM_Date3"
+                }
+              },
+              "queryRef": "Fact_PPM.PPM_Date3",
+              "nativeQueryRef": "Occurrence 3",
+              "displayName": "Occurrence 3"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_PPM"
+                    }
+                  },
+                  "Property": "PPM_Date4"
+                }
+              },
+              "queryRef": "Fact_PPM.PPM_Date4",
+              "nativeQueryRef": "Occurrence 4",
+              "displayName": "Occurrence 4"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_PPM"
+                    }
+                  },
+                  "Property": "PPM_Date5"
+                }
+              },
+              "queryRef": "Fact_PPM.PPM_Date5",
+              "nativeQueryRef": "Occurrence 5",
+              "displayName": "Occurrence 5"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_PPM"
+                    }
+                  },
+                  "Property": "PPM_Action"
+                }
+              },
+              "queryRef": "Fact_PPM.PPM_Action",
+              "nativeQueryRef": "Action",
+              "displayName": "Action"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_PPM"
+                    }
+                  },
+                  "Property": "PPM_OccA1"
+                }
+              },
+              "queryRef": "Fact_PPM.PPM_OccA1",
+              "nativeQueryRef": "PPM_OccA1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_PPM"
+                    }
+                  },
+                  "Property": "PPM_OccA2"
+                }
+              },
+              "queryRef": "Fact_PPM.PPM_OccA2",
+              "nativeQueryRef": "PPM_OccA2"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_PPM"
+                    }
+                  },
+                  "Property": "PPM_OccA3"
+                }
+              },
+              "queryRef": "Fact_PPM.PPM_OccA3",
+              "nativeQueryRef": "PPM_OccA3"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fact_PPM"
+                  }
+                },
+                "Property": "PPM_Text"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Supply Lead 2'"
+                }
+              }
+            },
+            "heading": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Normal'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ffffff'"
+                    }
+                  }
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 3,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "fb4e9beeb641161b12e3",
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter0ec801803b980e17ece3",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimMetrics"
+              }
+            },
+            "Property": "MetricName"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimMetrics",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "MetricName"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'PPM_SupplyIssueLog'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isLockedInViewMode": true
+      },
+      {
+        "name": "Filter20464fe1b902be4f5e91",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_PPM"
+              }
+            },
+            "Property": "PPM_Date1"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filterfc02aee754388ab47e05",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_PPM"
+              }
+            },
+            "Property": "PPM_Date2"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter261c47767d4207a95285",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_PPM"
+              }
+            },
+            "Property": "PPM_Date3"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter61dcdcb3e3ba7ddb0f48",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_PPM"
+              }
+            },
+            "Property": "PPM_Date4"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter9e0eaf461046acfcde22",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_PPM"
+              }
+            },
+            "Property": "PPM_Date5"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filterf10f9d5e34f919617290",
+        "ordinal": 6,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_PPM"
+              }
+            },
+            "Property": "PPM_Action"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter35db1c426465e75aab3f",
+        "ordinal": 7,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_PPM"
+              }
+            },
+            "Property": "PPM_OccA1"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter3e2814bb2d093ea2ad20",
+        "ordinal": 8,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_PPM"
+              }
+            },
+            "Property": "PPM_OccA2"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filter2fc667acb19ba5f3f820",
+        "ordinal": 9,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_PPM"
+              }
+            },
+            "Property": "PPM_OccA3"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "Filterab0372d96ffc89a6c99e",
+        "ordinal": 10,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_PPM"
+              }
+            },
+            "Property": "PPM_Text"
+          }
+        },
+        "type": "Categorical"
+      }
+    ],
+    "filterSortOrder": "Custom"
+  }
+}

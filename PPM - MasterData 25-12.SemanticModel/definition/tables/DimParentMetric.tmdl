@@ -1,0 +1,26 @@
+table DimParentMetric
+	lineageTag: bb74f637-ba13-4201-a681-e4349b7f06b7
+
+	column ParentMetric
+		dataType: string
+		lineageTag: c601efb9-9159-463f-bafd-2913a2d762cc
+		summarizeBy: none
+		sourceColumn: ParentMetric
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimParentMetric = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = DimMetrics,
+				    #"Autres colonnes supprimées" = Table.SelectColumns(Source,{"ParentMetric"}),
+				    #"Doublons supprimés" = Table.Distinct(#"Autres colonnes supprimées")
+				in
+				    #"Doublons supprimés"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

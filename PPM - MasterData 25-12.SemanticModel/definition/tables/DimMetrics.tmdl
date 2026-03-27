@@ -1,0 +1,213 @@
+table DimMetrics
+	lineageTag: e13de0be-05a0-4442-a3da-933618a03a41
+
+	column MetricName
+		dataType: string
+		isKey
+		lineageTag: e40a9f44-d813-4669-9199-3d7c8a6839e6
+		summarizeBy: none
+		sourceColumn: MetricName
+		sortByColumn: 'Metric Level'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Frequency
+		dataType: string
+		lineageTag: 1fbebf4d-ec1c-435c-bc51-2bbd4032a0aa
+		summarizeBy: none
+		sourceColumn: Frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column Format
+		dataType: string
+		lineageTag: 81d333e6-9d48-4cc6-8cf1-07663781189a
+		summarizeBy: none
+		sourceColumn: Format
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metric Display Name'
+		dataType: string
+		lineageTag: d7c4ea75-46d7-48db-bb95-4f4946ebf9b5
+		summarizeBy: none
+		sourceColumn: Metric Display Name
+		sortByColumn: 'Metric Level'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IPT Category'
+		dataType: string
+		lineageTag: 5ead2980-3c5c-41ca-8f9d-6f66c64e610a
+		summarizeBy: none
+		sourceColumn: IPT Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IPT Sub Category'
+		dataType: string
+		lineageTag: 3fd8b69c-ac97-486d-95d2-57cf3ddc5311
+		summarizeBy: none
+		sourceColumn: IPT Sub Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metric Definition'
+		dataType: string
+		lineageTag: e1eaed32-a872-4036-b2bb-896aa4a06537
+		summarizeBy: none
+		sourceColumn: Metric Definition
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumberOfDecimals
+		dataType: double
+		formatString: 0
+		lineageTag: 59c3e60d-be77-4705-acb2-0203a7f061bb
+		summarizeBy: sum
+		sourceColumn: NumberOfDecimals
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalculationFormula
+		dataType: string
+		lineageTag: 5abd735b-352d-48a8-bb67-5373ea313e3b
+		summarizeBy: none
+		sourceColumn: CalculationFormula
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calculation Algorithm'
+		dataType: string
+		lineageTag: 79a83b37-4d50-4d9d-8d85-441b6fec87d2
+		summarizeBy: none
+		sourceColumn: Calculation Algorithm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RAG Status'
+		dataType: string
+		lineageTag: cca8dbb8-7b6c-4783-80a1-4e5147e6c05a
+		summarizeBy: none
+		sourceColumn: RAG Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column FormatId
+		dataType: double
+		lineageTag: 427d59e2-4f4f-4cce-9029-8c7d264ccf39
+		summarizeBy: count
+		sourceColumn: FormatId
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'IPT Color'
+		dataType: string
+		lineageTag: 9d0c59d4-1d3f-4d1a-ae75-4a77e11f04f6
+		summarizeBy: none
+		sourceColumn: IPT Color
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metric Level'
+		dataType: string
+		lineageTag: 98c63b02-6177-47bc-a5db-fcfb5c516982
+		summarizeBy: none
+		sourceColumn: Metric Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentMetric
+		dataType: string
+		lineageTag: 87fbcd60-6e27-460a-93d9-0ebd67880285
+		summarizeBy: none
+		sourceColumn: ParentMetric
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'YTD Aggregation'
+		dataType: string
+		lineageTag: fab3a1a3-40d6-471d-b9f0-ac3c4df48330
+		summarizeBy: none
+		sourceColumn: YTD Aggregation
+
+		annotation SummarizationSetBy = Automatic
+
+	column YTDFormat
+		dataType: string
+		lineageTag: 9e325840-4758-4d20-8331-80b28ba9d966
+		summarizeBy: none
+		sourceColumn: YTDFormat
+
+		annotation SummarizationSetBy = Automatic
+
+	column MetricType
+		dataType: string
+		lineageTag: 1f8f8bb0-3f48-4768-be61-a723f0c88931
+		summarizeBy: none
+		sourceColumn: MetricType
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsEHS
+		dataType: string
+		lineageTag: dc4b6748-35ab-4606-ac64-8c210b92b007
+		summarizeBy: none
+		sourceColumn: IsEHS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: bbd5b04d-c894-409f-88fa-0ad6444f3073
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FormatDax
+		dataType: string
+		lineageTag: fa28a2c2-f8c3-41f6-909e-311d0fb30a2c
+		summarizeBy: none
+		sourceColumn: FormatDax
+
+		annotation SummarizationSetBy = Automatic
+
+	column Created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 38e743e4-0597-4ee2-a1fd-022bb5b0ad09
+		summarizeBy: none
+		sourceColumn: Created
+
+		variation Variation
+			isDefault
+			relationship: b360e0e5-32ee-4878-8f50-87bda3613c3a
+			defaultHierarchy: LocalDateTable_d5cb90c7-3750-40e3-9ee0-76278bca15d9.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimMetrics = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+				    #"4e309a95-d799-4a77-bba9-9ab52068c56d" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="4e309a95-d799-4a77-bba9-9ab52068c56d"]}[Data],
+				    DimMetrics_ = #"4e309a95-d799-4a77-bba9-9ab52068c56d"{[entity="DimMetrics",version=""]}[Data]
+				in
+				    DimMetrics_
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

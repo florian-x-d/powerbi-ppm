@@ -1,0 +1,26 @@
+table DimMudID
+	lineageTag: c09b308b-b7e1-4bb7-bc1f-09fe0ff526e4
+
+	column MudId
+		dataType: string
+		lineageTag: c8906724-c112-4e3e-80ab-98f5b6969e3b
+		summarizeBy: none
+		sourceColumn: MudId
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimMudID = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = DimHierarchie,
+				    #"Autres colonnes supprimées" = Table.SelectColumns(Source,{"MudId"}),
+				    #"Doublons supprimés" = Table.Distinct(#"Autres colonnes supprimées")
+				in
+				    #"Doublons supprimés"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

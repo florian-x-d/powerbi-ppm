@@ -1,0 +1,28 @@
+table DimStadeComposant
+	lineageTag: 021d1595-a8f8-4668-a150-0f7b0a9e7a24
+
+	column 'Stade Composant'
+		dataType: string
+		lineageTag: 4c3d7e31-e819-423a-9b39-8a2b8eef23b7
+		summarizeBy: none
+		sourceColumn: Stade Composant
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimStadeComposant-4f0b54a5-0957-4f9c-814b-0526de3cef6f = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+				    #"26fb9b29-c6ec-4494-8944-42d6ef4c8d0e" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="26fb9b29-c6ec-4494-8944-42d6ef4c8d0e"]}[Data],
+				    DimStadeComposant_ = #"26fb9b29-c6ec-4494-8944-42d6ef4c8d0e"{[entity="DimStadeComposant",version=""]}[Data]
+				in
+				    DimStadeComposant_
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

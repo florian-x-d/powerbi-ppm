@@ -1,0 +1,84 @@
+table DimStructureGPS
+	lineageTag: 32b88731-7ac5-4df3-92f6-3ed3f462792d
+
+	column Department
+		dataType: string
+		lineageTag: 88ac292d-d4b8-42d8-86a2-b67b7de7ab8b
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: string
+		lineageTag: 4ef62575-a50b-41d5-9e78-d7221d90fc6d
+		summarizeBy: none
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Leader
+		dataType: string
+		lineageTag: d63701e6-7895-4f25-a31e-8c532f026820
+		summarizeBy: none
+		sourceColumn: Leader
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level
+		dataType: string
+		lineageTag: f72f27f6-5757-4f3a-81c7-d493fd288e54
+		summarizeBy: none
+		sourceColumn: Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column VS
+		dataType: string
+		lineageTag: adc6c148-dc3f-4fbb-a5d8-7bf961b36f5f
+		summarizeBy: none
+		sourceColumn: VS
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level1
+		dataType: string
+		lineageTag: c1c03fff-7cb6-486a-8c4b-d36ffc4c0878
+		summarizeBy: none
+		sourceColumn: Level1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level2
+		dataType: string
+		lineageTag: 1a5cfd4e-ecd0-4b86-ac8d-82600e3ea356
+		summarizeBy: none
+		sourceColumn: Level2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level3
+		dataType: string
+		lineageTag: 767e867a-ab23-4da0-915d-44f6be4741e3
+		summarizeBy: none
+		sourceColumn: Level3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimStructureGPS = m
+		mode: import
+		queryGroup: Dimensions
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+				    #"b5f41cfe-7cb5-49ee-8360-eedf9c8e72c6" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="b5f41cfe-7cb5-49ee-8360-eedf9c8e72c6"]}[Data],
+				    DimStructureGPS_ = #"b5f41cfe-7cb5-49ee-8360-eedf9c8e72c6"{[entity="DimStructureGPS",version=""]}[Data]
+				in
+				    DimStructureGPS_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

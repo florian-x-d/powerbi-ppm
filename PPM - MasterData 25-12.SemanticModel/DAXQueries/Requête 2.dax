@@ -1,0 +1,60 @@
+DEFINE
+	VAR __DS0FilterTable = 
+		TREATAS({"PPM_Process Confirmation"}, 'DimMetrics'[MetricName])
+
+	VAR __DS0FilterTable2 = 
+		TREATAS({"OPI-MDI",
+			"QC-DPI"}, 'DimPPM'[KeyLieuProd])
+
+	VAR __DS0Core = 
+		SUMMARIZECOLUMNS(
+			'Fact_PPM'[Description],
+			'DimCalendar'[WeekOfYear],
+			__DS0FilterTable,
+			__DS0FilterTable2,
+			"Actual_Base", 'Mesures Affichage'[Actual Base],
+			"v_Actual_Base_FormatString", IGNORE('Mesures Affichage'[_Actual Base FormatString]),
+			"RAG_Value", IGNORE('Mesures Affichage'[RAG Value])
+		)
+
+	VAR __DS0PrimaryWindowed = 
+		TOPN(101, SUMMARIZE(__DS0Core, 'Fact_PPM'[Description]), 'Fact_PPM'[Description], 1)
+
+	VAR __DS0SecondaryBase = 
+		SUMMARIZE(__DS0Core, 'DimCalendar'[WeekOfYear])
+
+	VAR __DS0SecondaryShowAll = 
+		ADDMISSINGITEMS(
+			'DimCalendar'[WeekOfYear],
+			__DS0SecondaryBase,
+			'DimCalendar'[WeekOfYear],
+			__DS0FilterTable,
+			__DS0FilterTable2
+		)
+
+	VAR __DS0Secondary = 
+		TOPN(102, __DS0SecondaryShowAll, 'DimCalendar'[WeekOfYear], 1)
+
+	VAR __DS0BodyLimited = 
+		NATURALLEFTOUTERJOIN(
+			__DS0PrimaryWindowed,
+			SUBSTITUTEWITHINDEX(
+				__DS0Core,
+				"ColumnIndex",
+				__DS0Secondary,
+				'DimCalendar'[WeekOfYear],
+				ASC
+			)
+		)
+
+EVALUATE
+	__DS0Secondary
+
+ORDER BY
+	'DimCalendar'[WeekOfYear]
+
+EVALUATE
+	__DS0BodyLimited
+
+ORDER BY
+	'Fact_PPM'[Description], [ColumnIndex]

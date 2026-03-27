@@ -1,0 +1,579 @@
+expression Fact_Objectifs =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"4e309a95-d799-4a77-bba9-9ab52068c56d" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="4e309a95-d799-4a77-bba9-9ab52068c56d"]}[Data],
+		    Fact_Objectifs_ = #"4e309a95-d799-4a77-bba9-9ab52068c56d"{[entity="Fact_Objectifs",version=""]}[Data]
+		in
+		    Fact_Objectifs_
+	lineageTag: 28740924-f53d-4235-abf8-513ca7a1a6ae
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_Pertes =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"b505bb13-47a5-4aa0-bc55-f80434564847" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="b505bb13-47a5-4aa0-bc55-f80434564847"]}[Data],
+		    FactPertesPPM_ = #"b505bb13-47a5-4aa0-bc55-f80434564847"{[entity="FactPertesPPM",version= "" ]}[Data]
+		in
+		    FactPertesPPM_
+	lineageTag: c314e927-9cd5-4182-93ee-3791e0f50bb0
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_ArretProd =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"2a36aa7b-9a1a-4004-8e4a-072ed63acdd8" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="2a36aa7b-9a1a-4004-8e4a-072ed63acdd8"]}[Data],
+		    Fact_ArretProd_ = #"2a36aa7b-9a1a-4004-8e4a-072ed63acdd8"{[entity="Fact_ArretProd",version=""]}[Data]
+		in
+		    Fact_ArretProd_
+	lineageTag: e4bb4689-4ea9-48ad-bbe7-c183ccbbd01d
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_Lift =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"b2d14d17-ec35-4982-945b-b83e1719f744" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="b2d14d17-ec35-4982-945b-b83e1719f744"]}[Data],
+		    FactLift_ = #"b2d14d17-ec35-4982-945b-b83e1719f744"{[entity="FactLift",version="" ]}[Data]
+		in
+		    FactLift_
+	lineageTag: 57bcd24c-6168-4877-a29e-f7bc5f58f5bf
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_eGemba =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"fb539be5-0820-4686-a1a7-16f4b58c2362" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="fb539be5-0820-4686-a1a7-16f4b58c2362"]}[Data],
+		    FacteGemba_ = #"fb539be5-0820-4686-a1a7-16f4b58c2362"{[entity="FacteGemba",version=""]}[Data]
+		in
+		    FacteGemba_
+	lineageTag: 6c90ef08-eba5-4a2e-aa82-8e09801ac56a
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression FactReinjections =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"e7cb8576-61fb-48a6-aa69-b79a6ead6aa6" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="e7cb8576-61fb-48a6-aa69-b79a6ead6aa6"]}[Data],
+		    FactReinjections_ = #"e7cb8576-61fb-48a6-aa69-b79a6ead6aa6"{[entity="FactReinjections",version="" ]}[Data]
+		in
+		    FactReinjections_
+	lineageTag: abaa2bc4-8cc6-4768-a427-95bf0c9d3e53
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_Logstique =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"a4d14a42-8b94-40d1-8a10-7bf26ebbbb64" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="a4d14a42-8b94-40d1-8a10-7bf26ebbbb64"]}[Data],
+		    Fact_Logistique_ = #"a4d14a42-8b94-40d1-8a10-7bf26ebbbb64"{[entity="Fact_Logistique",version=""]}[Data]
+		in
+		    Fact_Logistique_
+	lineageTag: 9f022e63-0df4-4215-b2b8-0a985e3b2726
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_Volumes =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"2a36aa7b-9a1a-4004-8e4a-072ed63acdd8" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="2a36aa7b-9a1a-4004-8e4a-072ed63acdd8"]}[Data],
+		    Fact_Volumes_ = #"2a36aa7b-9a1a-4004-8e4a-072ed63acdd8"{[entity="Fact_Volumes",version=""]}[Data]
+		in
+		    Fact_Volumes_
+	lineageTag: 07464df9-4e3b-41cf-8546-aa8dff996e2a
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_OEE =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"2a36aa7b-9a1a-4004-8e4a-072ed63acdd8" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="2a36aa7b-9a1a-4004-8e4a-072ed63acdd8"]}[Data],
+		    Fact_OEE_ = #"2a36aa7b-9a1a-4004-8e4a-072ed63acdd8"{[entity="Fact_OEE",version=""]}[Data]
+		in
+		    Fact_OEE_
+	lineageTag: dbe93c8d-f88f-4cbd-97d9-bc5d4608175a
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_eGembaVisite =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"fb539be5-0820-4686-a1a7-16f4b58c2362" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="fb539be5-0820-4686-a1a7-16f4b58c2362"]}[Data],
+		    FacteGembaVisite_ = #"fb539be5-0820-4686-a1a7-16f4b58c2362"{[entity="FacteGembaVisite",version=""]}[Data]
+		in
+		    FacteGembaVisite_
+	lineageTag: 6d8e64d1-e1f7-4249-856b-8822fea8d2be
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression FactFicheIncident =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"b5cfb771-96e5-4b6c-a59c-681c71685e96" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="b5cfb771-96e5-4b6c-a59c-681c71685e96"]}[Data],
+		    FactFicheIncident_ = #"b5cfb771-96e5-4b6c-a59c-681c71685e96"{[entity="FactFicheIncident",version=""]}[Data]
+		in
+		    FactFicheIncident_
+	lineageTag: f5b2497c-1989-4066-b709-af30ccae244f
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression FactTourDeLigne =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"689039ad-b883-465d-9fc7-6e4c4366065d" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="689039ad-b883-465d-9fc7-6e4c4366065d"]}[Data],
+		    FactTourDeLigne_ = #"689039ad-b883-465d-9fc7-6e4c4366065d"{[entity="FactTourDeLigne",version=""]}[Data]
+		in
+		    FactTourDeLigne_
+	lineageTag: 1792e5cd-30d1-4a67-bdc8-02b04236e1a5
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_GPS =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"00088ca9-bc99-469f-b32e-0be9a022e66a" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="00088ca9-bc99-469f-b32e-0be9a022e66a"]}[Data],
+		    Fact_forPPMMaster_ = #"00088ca9-bc99-469f-b32e-0be9a022e66a"{[entity="Fact_forPPMMaster",version=""]}[Data]
+		in
+		    Fact_forPPMMaster_
+	lineageTag: 750b0693-97ca-49bf-87e1-845e081ab357
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_Formation =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"4d5d17d6-2c35-496f-b10f-08dc5a29259d" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="4d5d17d6-2c35-496f-b10f-08dc5a29259d"]}[Data],
+		    Fact_Formation_PPMMaster_ = #"4d5d17d6-2c35-496f-b10f-08dc5a29259d"{[entity="Fact_Formation_PPMMaster",version="" ]}[Data],
+		    MyLocalTable = Table.StopFolding(Fact_Formation_PPMMaster_),
+		    #"Personnalisée ajoutée" = Table.AddColumn(MyLocalTable, "TargetColumn1", each null, type number)
+		in
+		    #"Personnalisée ajoutée"
+	lineageTag: f16007b6-9ad9-4fe1-9cb5-2e3cda8cbefd
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression FacteGembaAction =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"fb539be5-0820-4686-a1a7-16f4b58c2362" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="fb539be5-0820-4686-a1a7-16f4b58c2362"]}[Data],
+		    FacteGembaAction_ = #"fb539be5-0820-4686-a1a7-16f4b58c2362"{[entity="FacteGembaAction",version=""]}[Data]
+		in
+		    FacteGembaAction_
+	lineageTag: 5a35ef1a-7efa-4b59-948e-fe91fad8baba
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_Risks =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"2afafeae-9a1d-4db3-94a4-6d7c9e4599f6" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="2afafeae-9a1d-4db3-94a4-6d7c9e4599f6"]}[Data],
+		    Fact_Risks_ = #"2afafeae-9a1d-4db3-94a4-6d7c9e4599f6"{[entity="Fact_Risks",version=""]}[Data]
+		in
+		    Fact_Risks_
+	lineageTag: 2cc10b9f-185d-41fd-b045-6027e744f08d
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_SSE =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"2afafeae-9a1d-4db3-94a4-6d7c9e4599f6" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="2afafeae-9a1d-4db3-94a4-6d7c9e4599f6"]}[Data],
+		    Fact_Risks_ = #"2afafeae-9a1d-4db3-94a4-6d7c9e4599f6"{[entity="Fact_SSE",version=""]}[Data]
+		in
+		    Fact_Risks_
+	lineageTag: 5fba1158-d4f2-4174-acbb-c36ad44ffec3
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_MyLearning =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"b5f694e6-d718-4536-98f7-134ba5fff63d" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="b5f694e6-d718-4536-98f7-134ba5fff63d"]}[Data],
+		    FactMyLearning_ = #"b5f694e6-d718-4536-98f7-134ba5fff63d"{[entity="FactMyLearning",version=""]}[Data]
+		in
+		    FactMyLearning_
+	lineageTag: 00ee7023-cc2a-4994-a35a-9bfb8d80a419
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_3Z =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"27c38039-b3c8-4dec-aef8-dac8232daa59" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="27c38039-b3c8-4dec-aef8-dac8232daa59"]}[Data],
+		    Fact_3Z_ = #"27c38039-b3c8-4dec-aef8-dac8232daa59"{[entity="Fact_3Z",version=""]}[Data]
+		in
+		    Fact_3Z_
+	lineageTag: f2bf8d1a-54e0-4800-a791-9a8456b1809f
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_EDR_PPM =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"2afafeae-9a1d-4db3-94a4-6d7c9e4599f6" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="2afafeae-9a1d-4db3-94a4-6d7c9e4599f6"]}[Data],
+		    Fact_EDR_PPM_ = #"2afafeae-9a1d-4db3-94a4-6d7c9e4599f6"{[entity="Fact_EDR_PPM",version=""]}[Data]
+		in
+		    Fact_EDR_PPM_
+	lineageTag: de41ff0a-b54c-40f3-a1fb-2628f944944e
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_VeevaDocsforPPM =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"39ad255d-67f9-42a0-8574-c5c422ca41b1" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="39ad255d-67f9-42a0-8574-c5c422ca41b1"]}[Data],
+		    Fact_VeevaDocsforPPM_ = #"39ad255d-67f9-42a0-8574-c5c422ca41b1"{[entity="Fact_VeevaDocsforPPM",version=""]}[Data]
+		in
+		    Fact_VeevaDocsforPPM_
+	lineageTag: d8d9a9b3-7597-4ac8-8278-4b625b8307f1
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression FactEBT_PPM =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"24ecdab3-cea8-4482-a88b-d44f44325497" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="24ecdab3-cea8-4482-a88b-d44f44325497"]}[Data],
+		    FactEBT_PPM_ = #"24ecdab3-cea8-4482-a88b-d44f44325497"{[entity="FactEBT_PPM",version=""]}[Data],
+		    ret = Table.StopFolding(FactEBT_PPM_),
+		    #"Colonnes supprimées" = Table.RemoveColumns(ret,{"MATERIAL_DESCRIPTION", "OrderType"})
+		in
+		    #"Colonnes supprimées"
+	lineageTag: efca6d69-8160-46a3-a655-f09fe173273d
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_RM =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"88641d70-80f0-4973-a4f0-42a267563ed6" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="88641d70-80f0-4973-a4f0-42a267563ed6"]}[Data],
+		    FactRMForPPM_ = #"88641d70-80f0-4973-a4f0-42a267563ed6"{[entity="FactRMForPPM",version=""]}[Data]
+		in
+		    FactRMForPPM_
+	lineageTag: f9e54f67-c575-45dd-82e1-eaca2733577f
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_WO_PPM =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"e285395a-04c8-467c-945a-2ef99f4466dd" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="e285395a-04c8-467c-945a-2ef99f4466dd"]}[Data],
+		    Fact_WO_PPM_ = #"e285395a-04c8-467c-945a-2ef99f4466dd"{[entity="Fact_WO_PPM" ,version=""] }[Data]
+		in
+		    Fact_WO_PPM_
+	lineageTag: 52fba8ec-74bd-461b-9dfe-9eb3dd9ae7c1
+	queryGroup: Fact
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+expression Fact_MLT =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"654752fb-f05b-46a3-94b5-d6c885fa3bfc" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="654752fb-f05b-46a3-94b5-d6c885fa3bfc"]}[Data],
+		    Fact_MLT_ = #"654752fb-f05b-46a3-94b5-d6c885fa3bfc"{[entity="Fact_MLT",version=""]}[Data]
+		in
+		    Fact_MLT_
+	lineageTag: 9eca7434-738a-4838-9662-08fbb623c367
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_OneGPS =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"b5f41cfe-7cb5-49ee-8360-eedf9c8e72c6" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="b5f41cfe-7cb5-49ee-8360-eedf9c8e72c6"]}[Data],
+		    Fact_OneGPS_for_PPM_ = #"b5f41cfe-7cb5-49ee-8360-eedf9c8e72c6"{[entity="Fact_OneGPS_for_PPM",version=""]}[Data]
+		in
+		    Fact_OneGPS_for_PPM_
+	lineageTag: 3d6e7dcf-30af-40e6-999a-dadfce86324e
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_FinanceTransformation =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"e5d2af20-02e2-4b74-8684-5e1010e8df5c" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="e5d2af20-02e2-4b74-8684-5e1010e8df5c"]}[Data],
+		    Fact_FinanceTransformation_ = #"e5d2af20-02e2-4b74-8684-5e1010e8df5c"{[entity="Fact_FinanceTransformation",version=""]}[Data]
+		in
+		    Fact_FinanceTransformation_
+	lineageTag: fe2b5f65-9b6e-4ac9-852f-8b000fd74f12
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_RH =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"4c91b967-9848-405e-be64-584d9a6dac71" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="4c91b967-9848-405e-be64-584d9a6dac71"]}[Data],
+		    Fact_RH_ = #"4c91b967-9848-405e-be64-584d9a6dac71"{[entity="Fact_RH",version=""  ]}[Data]
+		in
+		    Fact_RH_
+	lineageTag: 9bd04931-6ca4-40a2-a6a3-898d6cf341fb
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_PPM =
+		let
+		    Source = Sql.Database(SQLServerName, "DataWarehouse", [Query="/*SELECT CAST(  case when Id is null then 0 else Id end AS VARCHAR(10)) Id      ,#(lf)[ActualColumn1]#(lf)      ,[ActualColumn2]#(lf)      ,[PPM_Text]#(lf)      ,[MetricName]#(lf)      ,[Categorie1]#(lf)      ,[Description]#(lf)      ,[Categorie2]#(lf)      ,[Order_Categorie2]#(lf)      ,[Date]#(lf)      ,[ScreenGroup]#(lf)      ,[TargetColumn1]#(lf)      ,[TargetColumn2]#(lf)      ,[DueDate]#(lf)      ,[MudId] as MudID#(lf)      ,[CreationDate]#(lf)      ,[CompletionDate]#(lf)      ,[Status]#(lf)      ,[PPM_Escaladed]#(lf)      ,[PPM_Shared]#(lf)      ,[PPM_Date1]#(lf)      ,[PPM_Date2]#(lf)      ,[PPM_Date3]#(lf)      ,[PPM_Date4]#(lf)      ,[PPM_Date5]#(lf)      ,[PPM_Action]#(lf)      ,[PPM_OccA1]#(lf)      ,[PPM_OccA2]#(lf)      ,[PPM_OccA3]#(lf)      ,[PPM_Text1]#(lf)      ,[PPM_Text2]#(lf)      ,[PPM_Text3]#(lf)      ,[PPM_Text4]#(lf)      ,[PPM_Text5]#(lf)      ,[PPM_Status1]#(lf)      ,[PPM_Status2]#(lf)      ,[PPM_Status3]#(lf)      ,[PPM_Status4]#(lf)      ,[PPM_Status5]#(lf)      ,[CategorieIL]#(lf)      ,[Order_Categorie1]#(lf)      ,[Order_Description]#(lf)      ,[MetricDisplayName]#(lf)      ,[KeyLieuProd]#(lf)      ,[Order_MetricName]#(lf)      ,[Id_PPM]#(lf)      ,[Id_TemplateRelation]#(lf)      ,[PPM_IsPS]#(lf)      ,[PPM_OntimeOverdue]#(lf)      ,[PPM_OntimeOverdue1]#(lf)      ,[PPM_OntimeOverdue2]#(lf)      ,[PPM_OntimeOverdue3]#(lf)      ,[PPM_OntimeOverdue4]#(lf)      ,[PPM_OntimeOverdue5]#(lf)      ,[PPM_TopProblem]#(lf)      ,[rnk]#(lf)      ,[rnk1]#(lf)  FROM [dbo].[vPPM_Data] where Date is not null*/#(lf)SELECT CAST(  case when Id is null then 0 else Id end AS VARCHAR(10)) Id      #(lf)#(tab),[MetricName]#(lf)#(tab),[Date]#(lf)#(tab),[DueDate]#(lf)#(tab),[CreationDate]#(lf)    ,[CompletionDate]#(lf)#(tab),[Categorie1]#(lf)#(tab),[Categorie2]#(lf)#(tab),[CategorieIL] as Categorie3#(lf)#(tab),[KeyLieuProd]#(lf)#(tab),[Description]#(lf)#(tab),[MudId] as MudID#(lf)#(tab),[ActualColumn1]#(lf)    ,[ActualColumn2]#(lf)#(tab),[TargetColumn1]#(lf)    ,[TargetColumn2]#(lf)#(tab),[ScreenGroup] as Reference#(lf)#(tab),[Status]#(lf)#(tab),[Id_PPM] as ID_PPM#(lf)#(tab),[Order_Categorie1]#(lf)#(tab),[Order_Categorie2]#(lf)#(tab),[Order_Description]#(lf)      ,[PPM_Text]#(lf)#(tab)  ,[PPM_Escaladed]#(lf)      ,[PPM_Shared]#(lf)      ,[PPM_Date1]#(lf)      ,[PPM_Date2]#(lf)      ,[PPM_Date3]#(lf)      ,[PPM_Date4]#(lf)      ,[PPM_Date5]#(lf)      ,[PPM_Action]#(lf)      ,[PPM_OccA1]#(lf)      ,[PPM_OccA2]#(lf)      ,[PPM_OccA3]#(lf)      ,[PPM_Text1]#(lf)      ,[PPM_Text2]#(lf)      ,[PPM_Text3]#(lf)      ,[PPM_Text4]#(lf)      ,[PPM_Text5]#(lf)      ,[PPM_Status1]#(lf)      ,[PPM_Status2]#(lf)      ,[PPM_Status3]#(lf)      ,[PPM_Status4]#(lf)      ,[PPM_Status5]#(lf)      ,[PPM_IsPS]#(lf)      ,[PPM_OntimeOverdue]#(lf)      ,[PPM_OntimeOverdue1]#(lf)      ,[PPM_OntimeOverdue2]#(lf)      ,[PPM_OntimeOverdue3]#(lf)      ,[PPM_OntimeOverdue4]#(lf)      ,[PPM_OntimeOverdue5]#(lf)      ,[PPM_TopProblem]#(lf)  FROM [dbo].[vPPM_Data] where Date is not null", CreateNavigationProperties=false]),
+		    #"Type modifié" = Table.TransformColumnTypes(Source,{{"Date", type date}, {"DueDate", type date}, {"CreationDate", type date}, {"CompletionDate", type date}})
+		in
+		    #"Type modifié"
+	lineageTag: fa021968-4fd1-4776-993f-7b70b8589896
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_VQMS_Actions_Events =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"62bcc1a5-a6bb-4b2b-a643-f74eccd058e4" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="62bcc1a5-a6bb-4b2b-a643-f74eccd058e4"]}[Data],
+		    VQMS_Actions_Events_ = #"62bcc1a5-a6bb-4b2b-a643-f74eccd058e4"{[entity="VQMS_Actions_Events",version=""]}[Data],
+		    Personnalisé1 = Table.StopFolding(  VQMS_Actions_Events_ )
+		in
+		    Personnalisé1
+	lineageTag: 47b306a6-0198-42e1-b80d-97ae203e42b9
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_Notif_MERP =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"2df4c8e3-5c80-437a-87bc-1835d5da8fae" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="2df4c8e3-5c80-437a-87bc-1835d5da8fae"]}[Data],
+		    Fact_Notif_Task_MERP_for_PPM_ = #"2df4c8e3-5c80-437a-87bc-1835d5da8fae"{[entity="Fact_Notif_Task_MERP_for_PPM",version=""]}[Data],
+		    Personnalisé1 = Table.StopFolding( Fact_Notif_Task_MERP_for_PPM_  )
+		in
+		    Personnalisé1
+	lineageTag: abda414c-7eff-4ee4-968b-1981feec7c15
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_KPI_From_OEPD =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"e285395a-04c8-467c-945a-2ef99f4466dd" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="e285395a-04c8-467c-945a-2ef99f4466dd"]}[Data],
+		    Fact_KPI_From_OEPD_ = #"e285395a-04c8-467c-945a-2ef99f4466dd"{[entity="Fact_KPI_From_OEPD",version=""]}[Data],
+		    Personnalisé1 = Table.StopFolding( Fact_KPI_From_OEPD_ )
+		in
+		    Personnalisé1
+	lineageTag: 5d960347-5631-4ca9-817c-66bafd3e8bef
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_Batch_Release_ForPPM =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"adad7490-6323-4607-9459-af5fbe2b3aa0" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="adad7490-6323-4607-9459-af5fbe2b3aa0"]}[Data],
+		    Batch_Release_ForPPM_ = #"adad7490-6323-4607-9459-af5fbe2b3aa0"{[entity="Batch_Release_ForPPM",version=""]}[Data]
+		in
+		    Batch_Release_ForPPM_
+	lineageTag: aa9150bd-eabf-4c7e-8dbd-752f66b82014
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Fact_SCR_ManualDataEntry =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"2eae159f-193b-421b-8e45-68005523502f" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="2eae159f-193b-421b-8e45-68005523502f"]}[Data],
+		    Fact_SCR_ManualDataEntry_ = #"2eae159f-193b-421b-8e45-68005523502f"{[entity="Fact_SCR_ManualDataEntry",version=""]}[Data]
+		in
+		    Fact_SCR_ManualDataEntry_
+	lineageTag: 21536752-a6e0-4596-9b5a-e220155915f4
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression SQLServerName = "ie1sdsql00260.database.windows.net" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = "Text"]
+	lineageTag: 8b550c2f-944c-432a-83fd-7ac67579d5a3
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression Fact_Manual_For_PPM =
+		let
+		    Source = PowerPlatform.Dataflows(null),
+		    Workspaces = Source{[Id="Workspaces"]}[Data],
+		    #"ba25b0c4-375b-4f8c-8611-38fae24d934f" = Workspaces{[workspaceId="ba25b0c4-375b-4f8c-8611-38fae24d934f"]}[Data],
+		    #"9a85dff9-383d-4090-9c77-a20883fb192e" = #"ba25b0c4-375b-4f8c-8611-38fae24d934f"{[dataflowId="9a85dff9-383d-4090-9c77-a20883fb192e"]}[Data],
+		    Fact_Manual_For_PPM_ = #"9a85dff9-383d-4090-9c77-a20883fb192e"{[entity="Fact_Manual_For_PPM",version=""]}[Data]
+		in
+		    Fact_Manual_For_PPM_
+	lineageTag: 93a70870-f32a-496d-8154-1ab3f1b4af83
+	queryGroup: Fact
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+/// Nom du rapport
+expression ReportName = "PPM Master" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: ed7faec7-f5c6-4d06-ae67-1ab2f2c0da19
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

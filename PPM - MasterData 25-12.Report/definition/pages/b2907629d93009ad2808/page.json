@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "b2907629d93009ad2808",
+  "displayName": "qc",
+  "displayOption": "FitToPage",
+  "height": 4320,
+  "width": 7680,
+  "objects": {
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Middle'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "299L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "00e3afc21e5a158a784d",
+      "target": "a5bb6f100613add59750",
+      "type": "DataFilter"
+    },
+    {
+      "source": "a72518754ac60ab01972",
+      "target": "a5bb6f100613add59750",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a72518754ac60ab01972",
+      "target": "da587dc3f10ba6909f64",
+      "type": "DataFilter"
+    }
+  ]
+}

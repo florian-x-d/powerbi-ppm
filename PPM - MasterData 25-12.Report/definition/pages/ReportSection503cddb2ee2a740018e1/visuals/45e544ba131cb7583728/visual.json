@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "45e544ba131cb7583728",
+  "position": {
+    "x": 0,
+    "y": 80.555555555555557,
+    "z": 0,
+    "height": 1327.7777777777778,
+    "width": 1744.4444444444446,
+    "tabOrder": 18000
+  },
+  "visual": {
+    "visualType": "PowerApps_PBI_CV_C29F1DCC_81F5_4973_94AD_0517D44CC06A",
+    "query": {
+      "queryState": {
+        "table": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_PPM"
+                    }
+                  },
+                  "Property": "Id_PPM"
+                }
+              },
+              "queryRef": "Fact_PPM.Id_PPM",
+              "nativeQueryRef": "Id_PPM"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_PPM"
+                    }
+                  },
+                  "Property": "MetricName"
+                }
+              },
+              "queryRef": "Fact_PPM.MetricName",
+              "nativeQueryRef": "MetricName"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "appId": {
+              "expr": {
+                "Literal": {
+                  "Value": "'/providers/Microsoft.PowerApps/apps/14193594-b906-470c-a7b2-9e2845a24680'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "beeb08ec22c435714521",
+  "isHidden": true
+}
